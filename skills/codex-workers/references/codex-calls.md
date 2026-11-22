@@ -44,7 +44,7 @@ Launch each task as its own background Bash in the same message. They run concur
 codex exec resume <threadId> -c 'sandbox_mode="read-only"' -o scratch/codex/<name>.md "<delta instruction only>"
 ```
 
-Send only what changed; the thread already holds the context. `resume` has no `-s` flag and defaults to workspace-write, so the `-c` override is what keeps a read-only worker read-only; drop it only for a worker that is meant to edit. `-o` writes the final message to a file; `resume` does not accept `--color`.
+Send only what changed; the thread already holds the context. Outside a git repo add `--skip-git-repo-check`, or `resume` exits with "Not inside a trusted directory". For a long delta, pass `-` as the prompt and redirect the file to stdin. `resume` has no `-s` flag and defaults to workspace-write, so the `-c` override is what keeps a read-only worker read-only; drop it only for a worker that is meant to edit. `-o` writes the final message to a file; `resume` does not accept `--color`.
 
 ## Prompt contract
 
@@ -63,7 +63,7 @@ Codex reads `AGENTS.md`, not `CLAUDE.md`. In a repo with only `CLAUDE.md`, say i
 
 ## Reviews
 
-The plugin's `/codex:review` and `/codex:adversarial-review` are user-only commands, so Claude and subagents call the runner. Both are read-only.
+The plugin's `/codex:review` and `/codex:adversarial-review` commands may be user-only, depending on the plugin version; the runner calls below work from Claude, subagents and workflow stages alike. Both are read-only.
 
 - **Local git changes:** `node "$CODEX" adversarial-review --scope auto <focus>` (or `--base <ref>`; `review --scope auto` is the plain review, no focus). Keep a flag before the focus: a lone argument is re-split into flags. The focus is weighted, not exclusive.
 - **Anything else, or one concern only** (a paper, numbers, a plan, a folder): a read-only `task`, one concern per worker:
