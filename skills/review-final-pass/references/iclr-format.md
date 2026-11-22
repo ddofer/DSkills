@@ -2,9 +2,9 @@
 
 ## Choose the actual target
 
-Use the user's supplied form and current instructions first. The map below records the ICLR 2027 OpenReview form supplied in this review workflow, checked on 2026-10-07. It is a fallback for that form, not a universal ICLR template. A review update, AC comment, or requested short paragraph may have a different format. Verify the applicable year if no relevant form is supplied. Do not force a full review form onto a short follow-up.
+Use the user's supplied form and current instructions first. The map below records the ICLR 2027 OpenReview review form as of 2026-10-07. It is a fallback, not a universal ICLR template. A review update, AC comment, or requested short paragraph may have a different format. Verify the applicable year if no relevant form is supplied. Do not force a full review form onto a short follow-up.
 
-## ICLR 2027 form supplied in this workflow
+## ICLR 2027 review form
 
 Keep the following order for a complete form. Asterisks identify fields marked required in the supplied form; they are not part of the field labels.
 

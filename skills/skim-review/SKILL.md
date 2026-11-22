@@ -1,12 +1,12 @@
 ---
 name: skim-review
-description: Final check of the user's own paper or report. Finds strong findings that fell out of the text over rounds of editing, and findings a skimming reviewer would miss. Heavy; use only when the user asks for a skim review or final paper check, or names /skim-review.
+description: Final check of the user's own paper or report. Finds strong findings that fell out of the text over rounds of editing, and findings a skimming reviewer would miss. Heavy; use when asked for a skim review or final paper check, or on /skim-review.
 argument-hint: "<paper or report path> [--full]"
 ---
 
 Two things go wrong late in a paper. Findings get lost: a result from an earlier session never made it in, or an edit cut it. Findings get buried: they are in the text but not where a skimming reader looks. Experienced readers skim first: title, abstract, headings, figures, tables and captions, the first and last paragraph of each section, the conclusion. If the reasons to accept the paper are not in that view, most reviewers never see them.
 
-Run this only when the user asked for it, by name or in words, or set it up as a check at the end of a task. Never on your own initiative or after every turn. If you start it as an end-of-task check, run it in a fresh subagent and bring back only the verdict and the proposed edits.
+Run this when asked, by name or in words: by the user, an advisor, or the agent that delegated to you, or as a check the user set up for the end of a task. Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only the verdict and the proposed edits.
 
 Target: $ARGUMENTS
 

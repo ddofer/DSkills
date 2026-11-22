@@ -1,6 +1,6 @@
 ---
 name: codex-workers
-description: Claude plans and integrates while Codex workers do the long reading, debugging and edits through the official Codex plugin, so the Claude session spends few tokens. Use only when the user asks for Codex to do the work, names /codex-workers, or asks to delegate to Codex to save Claude tokens.
+description: Claude plans and integrates while Codex workers do the long reading, debugging and edits through the official Codex plugin, so the Claude session spends few tokens. Use when asked for Codex to do the work or to delegate to Codex to save Claude tokens, or on /codex-workers.
 argument-hint: "[--write] <what to get done>"
 ---
 

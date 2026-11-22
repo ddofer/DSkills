@@ -1,13 +1,13 @@
 ---
 name: paper-reality-check
-description: Reads a paper from above before the details - the real claim, why it matters, what a competent person would already try, and the one point that could make or break it. Use when the user asks for a reality check, smell test or the scientific story of a paper (their own or one under review), or for triage before a full review. Not on your own initiative.
+description: Reads a paper from above before the details - the real claim, why it matters, what a competent person would already try, and the one point that could make or break it. Use when asked for a reality check, smell test or the scientific story of a paper (the user's own or one under review), or for triage before a full review. Not on your own initiative.
 ---
 
 # Paper reality check
 
 Even if every reported result is correct, what have we learned, and why should we care? Credit experiments for what they settle about a question that matters. Page count, effort, machinery and the number of experiments earn nothing on their own. A short result that settles an important question earns attention.
 
-Run this only when the user asked for it, by name or in words, or set it up as a check at the end of a task. Never on your own initiative or after every turn. If you start it as an end-of-task check, run it in a fresh subagent and bring back only the report from step 5.
+Run this when asked, by name or in words: by the user, an advisor, or the agent that delegated to you, or as a check the user set up for the end of a task. Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only the report from step 5.
 
 ## 1. Hear the story
 

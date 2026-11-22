@@ -1,12 +1,12 @@
 ---
 name: idea-audit
-description: Checks whether a proposed idea, hypothesis, design or solution is worth pursuing. Looks at the mechanism, the assumptions, what already exists, and the one check that would settle it. Use only when the user asks to audit, vet or sanity-check an idea, or names /idea-audit.
+description: Checks whether a proposed idea, hypothesis, design or solution is worth pursuing. Looks at the mechanism, the assumptions, what already exists, and the one check that would settle it. Use when asked to audit, vet or sanity-check an idea, or on /idea-audit.
 argument-hint: "<the idea, proposal or design to audit>"
 ---
 
 Idea: $ARGUMENTS
 
-Run this only when the user asked for it, by name or in words, or set it up as a check at the end of a task. Never on your own initiative or after every turn. If you start it as an end-of-task check, run it in a fresh subagent and bring back only the verdict.
+Run this when asked, by name or in words: by the user, an advisor, or the agent that delegated to you, or as a check the user set up for the end of a task. Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only the verdict.
 
 ## Steps
 

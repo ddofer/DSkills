@@ -1,6 +1,6 @@
 ---
 name: review-final-pass
-description: Final factual, editorial and format pass on a peer review the user writes as reviewer or AC (ICLR review, rebuttal update, questions for authors, AC note). Rechecks claims against the paper, cuts waffle and nitpicks, fits the form, then rereads. Use when the user asks to draft, revise or finalize such a review. For the user's own paper, use skim-review.
+description: Final factual, editorial and format pass on a peer review the user writes as reviewer or AC (ICLR review, rebuttal update, questions for authors, AC note). Rechecks claims against the paper, cuts waffle and nitpicks, fits the form, then rereads. Use when asked to draft, revise or finalize such a review. For the user's own paper, use skim-review.
 ---
 
 # Review final pass
