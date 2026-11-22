@@ -1,0 +1,16 @@
+interface:
+  display_name: Paper Reality Check
+  short_description: See the scientific story and what makes it hold up
+  default_prompt: 'Use $paper-reality-check to get the scientific story first: what
+    do we learn, why does it matter, what would someone already try, and what one
+    point could make or break the claim? Check that point and give me the short, plain-language
+    view before going into details.'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

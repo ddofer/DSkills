@@ -1,0 +1,15 @@
+interface:
+  display_name: Review Final Pass
+  short_description: Recheck the science, cut waffle, fit the review form
+  default_prompt: 'Use $review-final-pass to reread and edit this review: check the
+    claims, cut waffle and nitpicking, fit the requested ICLR format, then sanity-check
+    the finished text once more.'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

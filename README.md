@@ -8,14 +8,16 @@ Skills for Claude Code, Codex and other agents that read the [Agent Skills](http
 | `deslop` | Removes AI tells from a text that is already clear | `/deslop <file or text>` |
 | `academic-rebuttal` | Triages peer reviews, says whether to rebut or resubmit, ranks the experiments, then drafts or checks the rebuttal | When you share reviews |
 | `sit` | Systematic Inventive Thinking: change the structure of what you have first, then ask what the change is good for | When you ask to brainstorm or invent, or `/sit <goal or trade-off>` |
-| `idea-audit` | The doubt that decides whether an idea is worth pursuing, and the cheapest check that settles it | `/idea-audit <idea>` |
-| `skim-review` | Finds strong findings that fell out of a paper, or that a skimming reviewer would miss. Ends with a ready-or-not verdict | `/skim-review <paper> [--full]` |
+| `idea-audit` | The doubt that decides whether an idea is worth pursuing, and the cheapest check that settles it | When you ask to vet an idea, or `/idea-audit <idea>` |
+| `skim-review` | Finds strong findings that fell out of your paper, or that a skimming reviewer would miss. Ends with a ready-or-not verdict | When you ask for it, or `/skim-review <paper> [--full]` |
+| `paper-reality-check` | Reads a paper from above: the real claim, why it matters, what someone would already try, and the one point that makes or breaks it | When you ask for a reality check of a paper |
+| `review-final-pass` | Final pass on a peer review you write as reviewer or AC: rechecks the claims, cuts waffle and nitpicks, fits the form (ICLR 2027 map included) | When you ask to draft or finalize a review |
 | `results-page` | One self-contained results page from finished analyses | `/results-page` |
 | `codex-workers` | Claude plans and integrates; Codex reads, debugs and edits | When you ask for Codex to do the work, or `/codex-workers [--write] <task>` |
-| `council` | A Codex view next to Claude's: a second opinion, a focused adversarial review, two independent attempts, or a judge | When you ask for Codex or a second model, or `/council <question>` |
+| `council` | A Codex view next to Claude's: a second opinion, a focused adversarial review, two independent attempts, or a judge | When you ask for Codex, a second model or an adversarial review, or `/council <question>` |
 | `hybrid` | A run of Claude Code's Workflow tool in which some stages are Codex agents | When you name it: `/hybrid <task>` |
 
-A skill that starts with `/` runs only when you type it. In Codex, type `$name`.
+`deslop` and `results-page` run only when you type them. The others also start when you ask in words. The heavy ones (`skim-review`, `idea-audit`, `paper-reality-check`, `council`) never start on the agent's own initiative. Ask for one as a check at the end of a task ("when done, run skim-review and a Codex adversarial review"), and the agent runs it in a fresh subagent. In Codex, type `$name`.
 
 ## Install
 
