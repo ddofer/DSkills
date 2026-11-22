@@ -40,6 +40,7 @@ The link step is `link.sh`. It skips a real folder with a skill's name and repla
 ```
 /codex-workers find why tests/test_parser.py fails and fix it with the smallest patch
 /council is the speedup claimed in the README supported by the benchmark script?
+/council adversarial review of src/cache.py lines 40-120 and the plan in PLAN.md: can a crash lose data?
 /hybrid audit src/ for unchecked file reads and propose a fix for each
 ```
 

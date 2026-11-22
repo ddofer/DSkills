@@ -63,12 +63,16 @@ Codex reads `AGENTS.md`, not `CLAUDE.md`. In a repo with only `CLAUDE.md`, say i
 
 ## Reviews
 
-The plugin's `/codex:review` and `/codex:adversarial-review` commands may be user-only, depending on the plugin version; the runner calls below work from Claude, subagents and workflow stages alike. Both are read-only.
+Review exactly what was asked: named files or line ranges, the diff of some paths or one commit, a plan, a draft or numbers. If nothing was named, take what this task changed and name those files. Review the whole working tree or branch only when asked to. All reviews are read-only.
 
-- **Local git changes:** `node "$CODEX" adversarial-review --scope auto <focus>` (or `--base <ref>`; `review --scope auto` is the plain review, no focus). Keep a flag before the focus: a lone argument is re-split into flags. The focus is weighted, not exclusive.
-- **Anything else, or one concern only** (a paper, numbers, a plan, a folder): a read-only `task`, one concern per worker:
-  `<task>Try to refute <claim or change> in <files>. Check only <concern>; ignore everything else.</task>`
-  `<output_contract>Each finding: file:line, what is wrong, evidence, confidence 0-1. "No finding" is a valid answer.</output_contract>`
+- **Targeted adversarial review (the default):** a read-only `task`. Text that is not in a file (a plan, a claim, a paragraph) goes into the prompt file itself.
+  ```
+  <task>Adversarial review: find the strongest reasons <target> is wrong or should not ship. Target: <files and line ranges | `git diff <ref> -- <paths>` | the plan below>. Focus: <concern, or "any material problem">. Read surrounding code only to judge the target; review nothing else.</task>
+  <stance>Skeptical: no credit for intent or likely follow-ups; working only on the happy path is a weakness. One strong finding beats several weak ones. No style or naming comments.</stance>
+  <output_contract>Each finding: location, what goes wrong, evidence, impact, fix, confidence 0-1. Mark inference as inference. "No finding" is a valid answer.</output_contract>
+  ```
+  Several separate concerns: one worker per concern, in parallel.
+- **The whole diff, when asked:** `node "$CODEX" adversarial-review --scope working-tree <focus>` (or `--scope branch`, `--base <ref>`). It has no path filter: it takes every uncommitted change, or the whole branch. Keep a flag before the focus: a lone argument is re-split into flags. `review --scope ...` is the plain review, with no focus. The plugin's `/codex:review` and `/codex:adversarial-review` commands may be user-only, depending on the plugin version; the runner works from Claude, subagents and workflow stages alike.
 
 Check each finding against the source before passing it on: a reviewer told to find problems reports some.
 
