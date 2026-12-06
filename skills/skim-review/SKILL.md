@@ -1,6 +1,6 @@
 ---
 name: skim-review
-description: Final check of the user's own paper or report. Finds strong findings that fell out of the text over rounds of editing, and findings a skimming reviewer would miss. Heavy and slow, so only when asked for a skim review or final paper check, or on /skim-review, once on a near-final draft.
+description: Final check of the user's own paper or report. Finds strong findings that fell out of the text over rounds of editing, and findings a skimming reviewer would miss. Heavy; use when asked for a skim review or final paper check, or on /skim-review.
 argument-hint: "<paper or report path> [--full]"
 ---
 

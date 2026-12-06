@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Removes AI tells from a text after it has been made clear. Use when asked, or on /deslop <file or text>; once on a finished piece, not after every edit.
+description: Removes AI tells from a text after it has been made clear. Use when asked, or on /deslop <file or text>.
 argument-hint: "<file or text>"
 ---
 

@@ -17,7 +17,7 @@ Skills for Claude Code, Codex and other agents that read the [Agent Skills](http
 | `council` | A Codex view next to Claude's: a second opinion, a focused adversarial review, two independent attempts, or a judge | When you ask for Codex, a second model or an adversarial review, or `/council <question>` |
 | `hybrid` | A run of Claude Code's Workflow tool in which some stages are Codex agents | When you name it: `/hybrid <task>` |
 
-`results-page` runs only when you type it. The others also start when asked in words, by you or by an agent working for you, such as an advisor. Run `deslop` and `writing-for-readers` once on a finished piece, not after every edit. The heavy ones (`skim-review`, `idea-audit`, `paper-reality-check`, `council`) never start on the agent's own initiative. Ask for one as a check at the end of a task ("when done, run skim-review and a Codex adversarial review"), and the agent runs it in a fresh subagent. In Codex, type `$name`.
+`results-page` runs only when you type it. The others also start when asked in words, by you or by an agent working for you, such as an advisor. The heavy ones (`skim-review`, `idea-audit`, `paper-reality-check`, `council`) never start on the agent's own initiative. Ask for one as a check at the end of a task ("when done, run skim-review and a Codex adversarial review"), and the agent runs it in a fresh subagent. In Codex, type `$name`.
 
 ## Install
 

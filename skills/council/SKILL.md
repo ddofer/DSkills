@@ -1,12 +1,12 @@
 ---
 name: council
-description: A Codex view next to Claude's - a second opinion, a focused adversarial review, independent attempts or a judge. Use when asked for Codex, a second model or an adversarial review, or on /council, including as an end-of-task review step (a reviewer subagent or workflow stage included). Use this, not the codex:adversarial-review command, for any Codex adversarial review, since that command reviews every uncommitted file, untracked logs included. Each call is a Codex session, slow and costly, so only when asked, not on your own initiative.
+description: A Codex view next to Claude's - a second opinion, a focused adversarial review, independent attempts or a judge. Use when asked for Codex, a second model or an adversarial review, or on /council, including as an end-of-task review step or a plan step (a reviewer subagent or workflow stage included). Use this, not the codex:adversarial-review command, for any Codex adversarial review, since that command reviews every uncommitted file, untracked logs included. Each call is a Codex session, so not on your own initiative.
 argument-hint: "<question, decision, draft or diff; for a review, the target and the concern>"
 ---
 
 A second model trained differently catches different mistakes. Use it only where the answer is uncertain, contested or costly to get wrong. Pick the smallest form that settles the question, then decide in Claude and say why.
 
-Run this when asked, by name or in words: by the user, an advisor, or the agent that delegated to you, or as a check the user set up for the end of a task. Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only each side's one-line view and the decision.
+Run this when asked, by name or in words: by the user, an advisor, or the agent that delegated to you, or as a check the user set up for the end of a task or in a plan. Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only each side's one-line view and the decision.
 
 Question: $ARGUMENTS
 
