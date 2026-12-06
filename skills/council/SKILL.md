@@ -1,6 +1,6 @@
 ---
 name: council
-description: A Codex view next to Claude's - a second opinion, a focused adversarial review, independent attempts or a judge. Use when asked for Codex, a second model or an adversarial review, or on /council, including as an end-of-task review step (a reviewer subagent or workflow stage included). Use this, not the codex:adversarial-review command, for any Codex adversarial review: that command reviews every uncommitted file, untracked logs included. Each call is a Codex session, so not on your own initiative.
+description: A Codex view next to Claude's - a second opinion, a focused adversarial review, independent attempts or a judge. Use when asked for Codex, a second model or an adversarial review, or on /council, including as an end-of-task review step (a reviewer subagent or workflow stage included). Use this, not the codex:adversarial-review command, for any Codex adversarial review, since that command reviews every uncommitted file, untracked logs included. Each call is a Codex session, slow and costly, so only when asked, not on your own initiative.
 argument-hint: "<question, decision, draft or diff; for a review, the target and the concern>"
 ---
 

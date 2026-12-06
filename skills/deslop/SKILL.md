@@ -1,7 +1,6 @@
 ---
 name: deslop
-description: Removes AI tells from a text after it has been made clear. Manual only; start with /deslop <file or text>.
-disable-model-invocation: true
+description: Removes AI tells from a text after it has been made clear. Use when asked, or on /deslop <file or text>; once on a finished piece, not after every edit.
 argument-hint: "<file or text>"
 ---
 

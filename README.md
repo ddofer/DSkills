@@ -5,7 +5,7 @@ Skills for Claude Code, Codex and other agents that read the [Agent Skills](http
 | Skill | What it does | Starts |
 |---|---|---|
 | `writing-for-readers` | Clear writing for a reader who wasn't there: one message, the finding first, words before numbers, plain sentences with no filler, hedges or invented labels. Includes an editing-pass guide, paper rules, and short rules for READMEs, reports, reviews and status messages | On any text a person will read |
-| `deslop` | Removes AI tells from a text that is already clear | `/deslop <file or text>` |
+| `deslop` | Removes AI tells from a text that is already clear | When you ask for it, or `/deslop <file or text>` |
 | `academic-rebuttal` | Triages peer reviews, says whether to rebut or resubmit, ranks the experiments, then drafts or checks the rebuttal | When you share reviews |
 | `sit` | Systematic Inventive Thinking: change the structure of what you have first, then ask what the change is good for | When you ask to brainstorm or invent, or `/sit <goal or trade-off>` |
 | `idea-audit` | The doubt that decides whether an idea is worth pursuing, and the cheapest check that settles it | When you ask to vet an idea, or `/idea-audit <idea>` |
@@ -17,7 +17,7 @@ Skills for Claude Code, Codex and other agents that read the [Agent Skills](http
 | `council` | A Codex view next to Claude's: a second opinion, a focused adversarial review, two independent attempts, or a judge | When you ask for Codex, a second model or an adversarial review, or `/council <question>` |
 | `hybrid` | A run of Claude Code's Workflow tool in which some stages are Codex agents | When you name it: `/hybrid <task>` |
 
-`deslop` and `results-page` run only when you type them. The others also start when asked in words, by you or by an agent working for you, such as an advisor. The heavy ones (`skim-review`, `idea-audit`, `paper-reality-check`, `council`) never start on the agent's own initiative. Ask for one as a check at the end of a task ("when done, run skim-review and a Codex adversarial review"), and the agent runs it in a fresh subagent. In Codex, type `$name`.
+`results-page` runs only when you type it. The others also start when asked in words, by you or by an agent working for you, such as an advisor. Run `deslop` and `writing-for-readers` once on a finished piece, not after every edit. The heavy ones (`skim-review`, `idea-audit`, `paper-reality-check`, `council`) never start on the agent's own initiative. Ask for one as a check at the end of a task ("when done, run skim-review and a Codex adversarial review"), and the agent runs it in a fresh subagent. In Codex, type `$name`.
 
 ## Install
 
