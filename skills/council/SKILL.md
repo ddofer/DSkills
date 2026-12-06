@@ -1,6 +1,6 @@
 ---
 name: council
-description: A Codex view next to Claude's - a second opinion, a focused adversarial review, independent attempts or a judge. Use when asked for Codex, a second model or an adversarial review, or on /council, including as an end-of-task review step (a reviewer subagent or workflow stage included). Each call is a Codex session, so not on your own initiative.
+description: A Codex view next to Claude's - a second opinion, a focused adversarial review, independent attempts or a judge. Use when asked for Codex, a second model or an adversarial review, or on /council, including as an end-of-task review step (a reviewer subagent or workflow stage included). Use this, not the codex:adversarial-review command, for any Codex adversarial review: that command reviews every uncommitted file, untracked logs included. Each call is a Codex session, so not on your own initiative.
 argument-hint: "<question, decision, draft or diff; for a review, the target and the concern>"
 ---
 
@@ -13,7 +13,7 @@ Question: $ARGUMENTS
 ## Forms, smallest first
 
 1. **Second opinion.** One read-only Codex task with the question and the evidence you have. Use for "is this reading right", "what am I missing", a plan check.
-2. **Focused adversarial review.** One read-only Codex worker per concern, on exactly the target named (files, line ranges, a diff of some paths, a plan or a text), told to refute only that concern (Reviews in codex-calls.md). With no target named, use what this task changed. The whole working tree or branch only when asked. Use before a risky change or a claim the user will act on.
+2. **Focused adversarial review.** One read-only Codex worker per concern, on exactly the target named (files, line ranges, a diff of some paths, a plan or a text), told to refute only that concern. With no target named, pick one by the rule in Reviews in codex-calls.md, say it in one line and start: no question about size or waiting. While Codex runs, do your own adversarial pass on the same target, then merge the two (Reviews). Use before a risky change or a claim the user will act on.
 3. **Independent attempts.** A Claude subagent and a Codex worker get the same brief, blind to each other, in parallel. Compare where they agree and disagree; agreement is weak evidence, a disagreement is the finding. Use for design choices, stuck bugs and ideas.
 4. **Judge.** A third voice scores the attempts against stated criteria. Only when you cannot decide from the comparison yourself.
 

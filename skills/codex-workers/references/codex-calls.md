@@ -1,6 +1,6 @@
 # Calling Codex from Claude Code
 
-Shared by `/codex-workers`, `/hybrid` and `/council`. Checked against Codex plugin 1.0.6 and Codex CLI 0.165 (2026-10-28). If a flag below is rejected, run `node "$CODEX" --help` and `codex exec --help` once and update this file.
+Shared by `/codex-workers`, `/hybrid` and `/council`. Checked against Codex plugin 1.0.6 and Codex CLI 0.165 (2026-10-28); `task`, `--resume-last` and follow-ups rechecked on CLI 0.172.0 (2026-12-01). If a flag below is rejected, run `node "$CODEX" --help` and `codex exec --help` once and update this file.
 
 ## The runtime
 
@@ -38,10 +38,11 @@ Launch each task as its own background Bash in the same message. They run concur
 
 ## Follow-ups
 
-`node "$CODEX" task --resume-last` continues the newest task thread of this repo, so it cannot target one of several workers. For a specific worker, use its `threadId` from the `--json` result:
+`node "$CODEX" task --resume-last` continues the newest task thread of this repo, so it cannot target one of several workers. `codex exec resume` does not work on a thread the runner started: it fails with `already has an active writer`. If a worker may need its own follow-up, start it without the runner and take `thread_id` from the `thread.started` line of its output (`/codex:status` does not list such a worker):
 
 ```bash
-codex exec resume <threadId> -c 'sandbox_mode="read-only"' -o scratch/codex/<name>.md "<delta instruction only>"
+codex exec --json -s read-only - < scratch/codex/<name>.md
+codex exec resume <thread_id> -c 'sandbox_mode="read-only"' -o scratch/codex/<name>.md "<delta instruction only>"
 ```
 
 Send only what changed; the thread already holds the context. Outside a git repo add `--skip-git-repo-check`, or `resume` exits with "Not inside a trusted directory". For a long delta, pass `-` as the prompt and redirect the file to stdin. `resume` has no `-s` flag and defaults to workspace-write, so the `-c` override is what keeps a read-only worker read-only; drop it only for a worker that is meant to edit. `-o` writes the final message to a file; `resume` does not accept `--color`.
@@ -63,7 +64,17 @@ Codex reads `AGENTS.md`, not `CLAUDE.md`. In a repo with only `CLAUDE.md`, say i
 
 ## Reviews
 
-Review exactly what was asked: named files or line ranges, the diff of some paths or one commit, a plan, a draft or numbers. If nothing was named, take what this task changed and name those files. Review the whole working tree or branch only when asked to. All reviews are read-only.
+Review exactly what was asked: named files or line ranges, the diff of some paths or one commit, a plan, a draft or numbers. All reviews are read-only.
+
+**When no target is named,** take the first that is not empty and say it in one line:
+1. The files this task changed.
+2. Tracked changes: `git diff --stat HEAD`, plus files with merge conflicts (`git diff --name-only --diff-filter=U`).
+3. Unpushed commits: `git diff --stat @{upstream}...HEAD`.
+4. The latest batch of related commits (`git log --oneline -10`; stop at a change of topic or day).
+
+Untracked files join only when named or created by this task. In a research repo most of them are logs, results and downloads. If the target is still over about 15 files or 1,500 changed lines, drop logs, data, generated files and results, then split the rest by area into at most three workers, and list what was left out. Do not ask whether to wait: run the worker in a background Bash and keep working.
+
+**Claude's own pass.** While Codex runs, review the same target yourself with the same stance, or in a fresh subagent if your context is anchored on the change. Then merge: findings both found, then findings only one found, each checked against the source.
 
 - **Targeted adversarial review (the default):** a read-only `task`. Text that is not in a file (a plan, a claim, a paragraph) goes into the prompt file itself.
   ```
@@ -72,7 +83,7 @@ Review exactly what was asked: named files or line ranges, the diff of some path
   <output_contract>Each finding: location, what goes wrong, evidence, impact, fix, confidence 0-1. Mark inference as inference. "No finding" is a valid answer.</output_contract>
   ```
   Several separate concerns: one worker per concern, in parallel.
-- **The whole diff, when asked:** `node "$CODEX" adversarial-review --scope working-tree <focus>` (or `--scope branch`, `--base <ref>`). It has no path filter: it takes every uncommitted change, or the whole branch. Keep a flag before the focus: a lone argument is re-split into flags. `review --scope ...` is the plain review, with no focus. The plugin's `/codex:review` and `/codex:adversarial-review` commands may be user-only, depending on the plugin version; the runner works from Claude, subagents and workflow stages alike.
+- **The whole diff, only when asked in those words:** `node "$CODEX" adversarial-review --scope working-tree <focus>` (or `--scope branch`, `--base <ref>`). It has no path filter: it takes every uncommitted change, or the whole branch, and pastes every untracked text file under 24 KB into the prompt (in one research repo, 94 log files and a 380 KB prompt). Keep a flag before the focus: a lone argument is re-split into flags. `review --scope ...` is the plain review, with no focus. The plugin's `/codex:review` and `/codex:adversarial-review` commands may be user-only, depending on the plugin version; the runner works from Claude, subagents and workflow stages alike.
 
 Check each finding against the source before passing it on: a reviewer told to find problems reports some.
 
