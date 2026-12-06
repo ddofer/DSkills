@@ -4,7 +4,7 @@ Skills for Claude Code, Codex and other agents that read the [Agent Skills](http
 
 | Skill | What it does | Starts |
 |---|---|---|
-| `writing-for-readers` | Clear writing for a reader who wasn't there: one message, the finding first, words before numbers, plain sentences with no filler, hedges or invented labels. Includes an editing-pass guide, paper rules, and short rules for READMEs, reports, reviews and status messages | On any text a person will read |
+| `writing-for-readers` | Clear writing for a reader who wasn't there: one message, the finding first, words before numbers, plain sentences with no filler, hedges or invented labels. Includes an editing-pass guide, paper rules, and short rules for READMEs, reports, reviews and status messages | On a final report or artifact a person will read, or when you ask |
 | `deslop` | Removes AI tells from a text that is already clear | When you ask for it, or `/deslop <file or text>` |
 | `academic-rebuttal` | Triages peer reviews, says whether to rebut or resubmit, ranks the experiments, then drafts or checks the rebuttal | When you share reviews |
 | `sit` | Systematic Inventive Thinking: change the structure of what you have first, then ask what the change is good for | When you ask to brainstorm or invent, or `/sit <goal or trade-off>` |

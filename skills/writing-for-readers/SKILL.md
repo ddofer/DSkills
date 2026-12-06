@@ -1,6 +1,6 @@
 ---
 name: writing-for-readers
-description: Clear writing for a reader who wasn't there. What to say, in what order, in plain sentences with no filler, hedges or invented labels. Use when writing or editing anything a person will read (reports, papers, abstracts, reviews, plans, summaries, tl;drs, captions, slides, emails, status messages, READMEs), for an editing, proofreading or cleanup pass on a draft, when asked to make text plainer, clearer, shorter, de-jargoned or less hedged, or to answer "what does X mean?".
+description: Clear writing for a reader who wasn't there. What to say, in what order, in plain sentences with no filler, hedges or invented labels. Use on a final report or artifact a person will read (reports, papers, abstracts, reviews, plans, summaries, captions, slides, emails, READMEs), once on the finished piece and not after every edit; for a short in-session reply it is your call. Also use for an editing, proofreading or cleanup pass on a draft, when asked to make text plainer, clearer, shorter, de-jargoned or less hedged, or to answer "what does X mean?".
 ---
 
 # Writing for readers
