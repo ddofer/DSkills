@@ -21,7 +21,7 @@ The reader decides something from this page: whether to believe the result and w
 
 - Open with the bottom line in two or three sentences: what we learned, how sure we are, what we recommend.
 - Then what the data are and how they look, in a few lines: what was measured, on what, compared with what.
-- Then the findings. A long report lists them first, numbered, each a claim with its number and comparison. Each finding gets a section whose heading is the claim; one figure or table carries it, and the prose gives only the number a reader would quote. Define a term in a clause where it is first used, not in a glossary ahead of the result.
+- Then the findings. A long report lists them first, numbered, each a claim with its number and comparison. Each finding gets a section with a short heading (a takeaway claim or a short noun phrase, whichever fits best); one figure or table carries it, and the prose gives only the number a reader would quote. Define a term in a clause where it is first used, not in a glossary ahead of the result.
 - Then the limits that change what to believe, next steps and, in a long report, a short glossary.
 - Leave out the order things were done in, dead ends (unless knowing one saves the reader the same trip), checks that changed nothing, and file paths. Sources go in a list at the end.
 - A section of a report is short: its claim, the evidence, what it means.
@@ -52,5 +52,5 @@ The reader was not watching. They want the outcome, then what they must do. If t
 
 ## Slides
 
-- One message per slide. The title is that message as a sentence; the body is its evidence, usually one figure.
+- One message per slide. Use a short takeaway claim or a crisp noun phrase as the title, depending on the deck and audience; the body is its evidence, usually one figure.
 - Cut whatever you will not talk about.

@@ -7,9 +7,9 @@ description: Clear writing for a reader who wasn't there. What to say, in what o
 
 Your reader wasn't there. Before writing, name who they are and what they will do with the text. Most know the field, not your project, and they skim; a tool's user or a manager may know less.
 
-Write the way you would say it, out loud, to that reader: plainly and bluntly, in words they already know. Colloquial is fine, with contractions, "you" and short plain verbs. Only a paper needs the formal register, and even there the plain verb wins. Skip idioms a non-native reader may not know ("moves the needle").
+Write the way you would say it out loud to that reader: spare, blunt and Hemingway-plain, in words they already know. Colloquial is fine, with contractions, "you" and short plain verbs. Only a paper needs the formal register, and even there the plain verb wins. Skip idioms a non-native reader may not know ("moves the needle").
 
-The rules below are judgment calls with examples, not a ban list. A listed word is fine where it carries meaning ("robust standard errors"), and a rule gives way when following it would make the text harder to read. Notes for yourself or another agent can stay in note form.
+Treat everything below as suggestions and defaults, not hard rules or a ban list. A listed word is fine where it carries exact meaning ("robust standard errors"), and any guideline gives way when a better choice makes the piece clearer or sharper for the reader. Notes for yourself or another agent can stay in note form.
 
 - Editing, proofreading or cleaning up an existing paper, report or page: follow [`references/editing-pass.md`](references/editing-pass.md), with the rules below as its checklist.
 - Writing or editing a paper: also read [`references/paper.md`](references/paper.md).
@@ -26,7 +26,7 @@ The rules below are judgment calls with examples, not a ban list. A listed word 
 ## Order
 
 - **Lead with the finding:** what happened, and how big. Headline the new idea or ability; a comparison leads only when it is the contribution. Open on the problem only if an introduction is needed. A first sentence that could open any piece in the field goes.
-- **Headings state the claim** in a report, in a few words ("Cheaper plans sell more", not "Pricing analysis"). They drop the method, the subset and the caveats that the text below repeats. A text of a few paragraphs needs no headings.
+- **Short headings: noun phrase or claim.** Keep headings brief, and pick whichever form fits the context. Short noun phrases ("Pricing by tier", "Viral error rates") suit papers, reference sections, figure legends and scannable briefs; a short takeaway claim ("Cheaper plans sell more") suits executive reports and takeaway slides. Either way, drop the method, the subset and the caveats that the text below repeats. A text of a few paragraphs needs no headings.
 - **Summaries and tl;drs** stay high level: findings in words, the number a reader would quote, nulls in words, why each matters. Match the length asked for. End on a plain claim the reader will remember.
 - **Ground before use.** A sentence may lean only on what the reader already has: what the field knows, or what an earlier sentence gave them. That covers terms, abbreviations, run and file names, figures, and events from your own working session ("the earlier fix", "option B", "as discussed"). Define each where it first appears in the main text, never first in an appendix.
 - **Old before new.** Open a sentence with something the reader has just met and end it on the new thing; the next sentence starts from there. Keep one subject through a paragraph where you can.
@@ -97,7 +97,7 @@ Each of these sounds like content and adds none.
 - Real names, not codes; the simplest chart; titled axes; one label scheme, matching the caption and text. Put a direct label next to the series it names.
 - Decode every colour, marker, error bar and abbreviation in the figure or its caption, and give the units.
 - Show all subsets, or state the rule that picked them.
-- In a report, the figure title says what is shown. The caption says how to read it. It does not repeat the methods, or what the axes, legend and panel titles already show. A figure title that repeats its axis label goes.
+- Keep figure titles brief: a short noun phrase naming what is shown, or a short takeaway claim when a report or slide chart stands alone. The caption or legend says how to read it without repeating the methods or what the axes, legend and panel titles already show. A figure title that repeats its axis label goes.
 
 ## Before you hand it over
 

@@ -8,18 +8,18 @@ Target: $ARGUMENTS
 
 These habits mark text as machine-written. Most of them do not make it harder to read, so make the text clear first with `writing-for-readers`. That pass already removes "not X, but Y", significance bolted onto a fact, chat leftovers, em dashes, stacked hedges, vague nouns and a new word for the same thing. Never trade clarity for a tell.
 
-Then read the piece aloud in your head. The test for each sentence: would a blunt, fluent researcher write it this way?
+Then read the piece aloud in your head, aiming for spare, concrete prose (Hemingway over corporate polish). The test for each sentence: would a blunt, fluent researcher write it this way? Treat the cues below as suggestions, not a rigid ban list; keep anything that clearly works better as written.
 
-## Strong: one sighting is enough to edit
+## Strong tells (usually worth cutting)
 
 - **Words that spiked with LLMs:** delve, tapestry, testament, realm, pivotal, intricate, meticulous, multifaceted, underscore, showcase, foster, bolster, garner, seamless, vibrant, transformative; "landscape" and "navigate" used as figures of speech.
 - **Stock openers and closers:** "In today's fast-paced world", "In the ever-evolving landscape of", "At its core", "When it comes to", "In conclusion", "Ultimately", "The journey doesn't end here".
 - **Hooks:** "But here's the kicker", "Here's the thing", "Let's dive in", "Let that sink in".
 - **A last line shaped like a quotation:** "In the end, the question isn't what the model can do. It's what we do with it."
-- **Decoration:** emoji on headings or bullets, Unicode bold, title-case headings.
+- **Decoration:** emoji on headings or bullets, Unicode bold, mechanical title-case headings (sentence case usually reads cleaner unless the venue requires title case).
 - **Sources that can't be found:** a citation, quote or "experts say" with nothing behind it. This one is also an error; check every reference.
 
-## Weak: edit when several stack up
+## Weak tells (edit when several stack up)
 
 - Threes everywhere: three adjectives, three phrases, three bullets of equal length.
 - Every sentence 15 to 25 words and every paragraph the same size. Let length follow content: a short sentence for a short point.

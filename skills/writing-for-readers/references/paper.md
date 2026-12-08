@@ -2,7 +2,7 @@
 
 Extra rules for a paper; the rules in `SKILL.md` still apply.
 
-- **Sections and headings.** Use the venue's standard sections, even when one is short, and short noun headings. Navigation comes from `\section` and `\subsection` headings (no trailing period), mainly in methods and the appendix.
+- **Sections and headings.** Use the venue's standard sections, even when one is short, and short noun-phrase headings (or brief takeaway headings in results subsections where the venue favors them). Navigation comes from `\section` and `\subsection` headings (no trailing period), mainly in methods and the appendix.
 - **No run-in bold heads.** Papers don't open paragraphs with "**Consistency.** text" or `\paragraph{Consistency.}`, and contributions don't start with a bold phrase; this reads as LLM output. The first sentence of a paragraph carries its topic.
 - **Prose flows.** One idea per sentence does not mean a string of short sentences. Join sentences that make one argument with an ordinary connective or a subordinate clause, vary their length, and develop one point per paragraph rather than stacking one-sentence paragraphs. No slogan endings ("Accuracy alone hides this.").
 - **Introduction, in this order:** background and the gap, what we do, our contributions. This is the one place a paper does not lead with the finding; the abstract and each results section still do. Keep each part short. Figure 1 shows the main idea plainly.
