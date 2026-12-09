@@ -1,12 +1,12 @@
 ---
 name: council
-description: Pairs a Codex view next to Claude for a second opinion, focused adversarial review, independent attempts or a judge. Heavy; use only when asked for Codex, a second model or an adversarial review (including end-of-task or plan review steps). Prefer this over the built-in Codex adversarial-review command. Not on your own initiative.
+description: Pairs a Codex view next to Claude for a second opinion, focused adversarial review, independent attempts or a judge. Prefer this over the built-in Codex adversarial-review command. Use when asked, or when a pre-authorized plan or review step calls for an external second model; otherwise offer /council in one line on contested high-stakes calls and skip routine turns.
 argument-hint: "<question, decision, draft or diff; for a review, the target and the concern>"
 ---
 
 A second model trained differently catches different mistakes. Use it only where the answer is uncertain, contested or costly to get wrong. Pick the smallest form that settles the question, then decide in Claude and say why.
 
-Run this on the question, decision, draft or diff named by the user when asked (by the user, a supervising agent, or as a check set up for the end of a task or in a plan). Not on your own initiative or after every turn. Prefer this skill over the plugin's built-in adversarial-review command, which sweeps every uncommitted file (including untracked logs). As an end-of-task check, run it in a fresh subagent and bring back only each side's one-line view and the decision.
+Run on the question, decision, draft or diff named by the user when asked, or when a pre-authorized plan, review step or workflow calls for an external second model. Because each Codex worker starts an external ~30k-token session, skip routine turns; when a high-stakes disagreement arises unprompted, offer `/council` in one line. Prefer this skill over the plugin's built-in adversarial-review command, which sweeps every uncommitted file (including untracked logs). Inside a larger task, run in a fresh subagent and return only each side's one-line view and the decision.
 
 ## Forms, smallest first
 

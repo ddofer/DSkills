@@ -1,12 +1,12 @@
 ---
 name: skim-review
-description: Final check of the user's own paper or report for lost findings and claims a skimming reviewer would miss. Heavy; use only when asked for a skim review or final paper check. Not on your own initiative.
+description: Final check of the user's own paper or report for lost findings and claims a skimming reviewer would miss. Use when asked, or in Quick mode at the close of major multi-round paper or report revisions; run --full (3 subagents) only when asked, and skip on minor edits.
 argument-hint: "<paper or report path> [--full]"
 ---
 
 Two things go wrong late in a paper. Findings get lost: a result from an earlier session never made it in, or an edit cut it. Findings get buried: they are in the text but not where a skimming reader looks. Experienced readers skim first: title, abstract, headings, figures, tables and captions, the first and last paragraph of each section, the conclusion. If the reasons to accept the paper are not in that view, most reviewers never see them.
 
-Run this on the paper or report named by the user when asked (by the user, a supervising agent, or as an end-of-task check). Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only the verdict and the proposed edits.
+Run when asked, from another workflow, or proportionally in Quick mode once at the close of major multi-round manuscript revisions or detailed reports (skip if a full `editing-pass` already covered it, and never after routine small edits). Run `--full` (3 subagents) only when asked. Inside a larger task, run in a fresh subagent and return only the verdict and proposed edits.
 
 ## Effort
 
@@ -20,7 +20,7 @@ Run this on the paper or report named by the user when asked (by the user, a sup
 3. **Full read.** From the whole paper: every finding it states, with its number.
 4. **Compare** the three lists:
    - in 1, not in 3: **lost**. Report it with its source. Add it only if the number is in the results; never from memory.
-   - in 3, not in 2: **buried**. Move it to where a skimmer looks: the abstract, the contributions, the first or last paragraph of its section. In a report, also a heading that states the claim and the caption's first sentence; in a paper, headings stay short nouns and captions say what is shown (see `writing-for-readers/references/paper.md` if installed).
+   - in 3, not in 2: **buried**. Move it to its natural skim slot (contributions, section opening or main figure; avoid cramming every rescued number into the abstract). In a report, also a heading that states the claim and the caption's first sentence; in a paper, headings stay short nouns and captions say what is shown (see `writing-for-readers/references/paper.md` if installed).
    - in 2, not in 3 or 1: **unsupported**. The skim view promises what the text does not deliver. Narrow it.
    - reasons to accept unclear from 2: rewrite the abstract's last sentence, the introduction's contributions, or the conclusion so they carry them.
 5. **Edit.** Propose each change as an exact `old` → `new` replacement with one line on why. Apply them if the user asked for edits; otherwise report them. Change no number. A lost finding that needs a new number goes to the author as a question, not into the text.

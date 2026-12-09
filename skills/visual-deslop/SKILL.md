@@ -19,15 +19,17 @@ Load only the reference(s) matching your medium:
 - Quantitative charts, plots and statistical figures: pair with `tufte-data-viz` if installed.
 - General prose, copy and slide message order: use `writing-for-readers` and `deslop` if installed.
 
-## Bad, good and best
+## Bad, better and best
 
-Cutting slop gets you to **Good**. **Best** aims for gold-standard craft fitted to the field: think *GOV.UK* for plain copy and accessibility, *McMaster-Carr* or *Swiss rail timetables* for high-density speed, *instrument panels* for quiet status clarity, *Assertion-Evidence* talks for slides, and *Nature* or *Financial Times* for diagrams.
+Cutting slop gets you to **Better (clean average)**, where frontier models often stop. **Best** aims for gold-standard craft fitted to the field: think *GOV.UK* for plain copy and accessibility, *McMaster-Carr* or *Swiss rail timetables* for high-density speed, *instrument panels* for quiet status clarity, *Assertion-Evidence* talks for slides, and *Nature* or *Financial Times* for diagrams.
 
-| Axis | Bad (slop) | Good (clean) | Best (gold-standard craft) |
+| Axis | Bad (slop) | Better (clean average) | Best (gold-standard craft) |
 |---|---|---|---|
 | **Hierarchy** | Equal-weight card grid; headline barely larger than body | Clear main area; spacing separates groups before borders | Main content dominates (quiet restraint, or *McMaster-Carr* / timetable aligned density when experts scan fast) |
-| **Decoration** | Nested borders, tiny all-caps section tags, pulsing static dots, filler icons | Extra borders, badges and icons cut; flat surfaces | Lines, color and motion carry meaning only: state changes, grouping or reading path |
+| **Decoration** | Nested borders, tiny all-caps section tags, pulsing static dots, filler icons | Extra borders, badges and icons cut; flat surfaces | Lines, color and motion carry meaning only: state changes, grouping or reading path; labels used as a last resort |
 | **Copy** | Developer jargon or stack notes, startup hype, help text repeating a label | Plain labels; internal plumbing cut | *GOV.UK*-plain user language; caveats appear only where they answer a real worry |
+| **Interaction & safety** | Competing primary buttons, mystery disabled controls or uniform modals | One primary button, generic spinner, confirm dialog on delete | Reason beside blocked controls, feedback matched to latency, safety scaled to mistake cost (undo for reversible, typed impact for irreversible) |
+| **Diagram & focus** | Rainbow boxes, crossing edges or unpointed pasted visuals | Neat neutral boxes or clean chart with legend | Dimmed context + one accent on the proving path/region, distinct line styles for link types, direct labels beside parts |
 | **Edge cases** | Ideal demo data only (short names, no empty or error state) | Handles empty, long-label and error states | Holds under 0 items, high volume, long names and readable contrast |
 
 ## Steps

@@ -21,6 +21,13 @@ Work on the goal, problem or trade-off named by the user (or active in the conve
 4. **Bring in something new** only if what was there gave little: an assumption to drop, or a mechanism borrowed from another field.
 5. **Report** the distinct ideas, the ones that differ by mechanism, not by wording. For each: the structural change, what it enables, why it should work, the main doubt, and the cheapest check. If the plain conventional answer is better, say so; a trade-off that reflects a real limit stays a trade-off.
 
+## Calibration (Bad, better, best)
+
+| Axis | Bad | Better (clean average) | Best (closed-world TRIZ / SIT) |
+|---|---|---|---|
+| **Trade-offs** | Compromise slider or bolting on a heavy external component | Hybrid workaround softening one side at extra complexity | Separates the conflicting parameter across time, space, scale or condition using existing parts, naming the mechanism and new limit |
+| **Diversity** | 6 surface rewordings of one mechanism with vague gains | 3 plausible variants with brief pros and cons | 2 to 4 mechanistically distinct moves with failure boundaries and cheapest checks, conceding when the conventional baseline wins |
+
 ## Subagents
 
 Use them for a hard problem with separable parts, or when you want solution families that do not come from one line of thought: give two or three fresh agents the same step 1 and different operators, or different parts of the system, blind to each other. Agreement between them is not evidence. A small question stays in one agent. Offer `idea-audit` (if installed) when an idea is worth checking before anyone commits to it.

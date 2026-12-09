@@ -18,15 +18,15 @@ Modular skills for Claude Code, Codex and other agents that read the [Agent Skil
 | Skill | What it does | Starts |
 |---|---|---|
 | `sit` | Systematic Inventive Thinking: change existing structure first, then check what the change enables | When you ask to brainstorm, invent or break a trade-off, or `/sit` |
-| `idea-audit` | Finds the doubt that decides whether an idea or design is worth pursuing, and the cheapest check that settles it | Heavy; only when asked, or `/idea-audit` |
+| `idea-audit` | Finds the doubt that decides whether an idea or design is worth pursuing, and the cheapest check that settles it | When asked, `/idea-audit`, or before major commitments |
 
 ### Academic papers and peer review (optional)
 
 | Skill | What it does | Starts |
 |---|---|---|
 | `academic-rebuttal` | Triages academic peer reviews, ranks rebuttal experiments, and drafts or checks author responses | When you share peer reviews |
-| `skim-review` | Finds strong findings that fell out of your paper, or that a skimming reviewer would miss, and ends with a ready-or-not verdict | Heavy; only when asked, or `/skim-review` |
-| `paper-reality-check` | Reads a paper from above: the real claim, why it matters, obvious baselines, and the point that makes or breaks it | Heavy; only when asked |
+| `skim-review` | Finds strong findings that fell out of your paper, or that a skimming reviewer would miss, and ends with a ready-or-not verdict | When asked, `/skim-review`, or Quick mode after major paper/report revisions |
+| `paper-reality-check` | Reads a paper from above: the real claim, why it matters, obvious baselines, and the point that makes or breaks it | When asked, or during substantive paper reviews and pre-submission audits |
 | `review-final-pass` | Final factual, editorial and format pass on an academic peer review written as reviewer or Area Chair (ICLR 2027 map included) | When asked to revise or finalize a peer review |
 | `results-page` | One self-contained results page (HTML or Markdown) from finished analyses, with verified numbers and cold-reader check | Manual only: `/results-page` |
 
@@ -35,11 +35,11 @@ Modular skills for Claude Code, Codex and other agents that read the [Agent Skil
 | Skill | What it does | Starts |
 |---|---|---|
 | `codex-workers` | Claude plans and integrates; Codex workers handle long reading, debugging and bounded edits | When you ask for Codex to do the work, or `/codex-workers` |
-| `council` | A Codex view next to Claude's: second opinion, focused adversarial review, independent attempts or judge | Heavy; only when asked, or `/council` |
+| `council` | A Codex view next to Claude's: second opinion, focused adversarial review, independent attempts or judge | When asked, `/council`, or pre-authorized review steps (offered on high-stakes calls) |
 
 An experimental Claude Code Workflow skill mixing Claude and Codex stages lives in [`experimental/hybrid`](experimental/hybrid/SKILL.md) (requires Claude Code's native Workflow tool and its `workflow-authoring` skill).
 
-`results-page` runs only when you invoke it explicitly. Heavy skills (`skim-review`, `idea-audit`, `paper-reality-check`, `council`) never start on the agent's own initiative; ask for one directly or as an end-of-task check so the agent runs it in a fresh subagent. In Codex, type `$name`.
+`results-page` is manual-only (`/results-page`). Heavy skills are calibrated proportionally instead of hard-blocked: strong agents may run `paper-reality-check` during substantive paper reviews, `skim-review` (Quick mode) at the close of major multi-round paper or report revisions, and `idea-audit` before major commitments (all in a fresh subagent inside larger tasks, skipped on routine edits). `skim-review --full` (3 subagents) runs only when asked, and `council` (external Codex session) runs only when asked or pre-authorized (otherwise offered in one line on contested high-stakes calls). In Codex, type `$name`.
 
 ## Install
 

@@ -1,10 +1,10 @@
 ---
 name: idea-audit
-description: Checks whether a proposed idea, hypothesis or design is worth pursuing and names the cheapest decisive check. Heavy; use only when asked to audit, vet or sanity-check an idea. Not on your own initiative.
+description: Checks whether a proposed idea, hypothesis or design is worth pursuing and names the cheapest decisive check. Use when asked to vet an idea, or proportionally before major research or design commitments; skip on quick questions, minor tweaks or settled plans.
 argument-hint: "<the idea, proposal or design to audit>"
 ---
 
-Run this on the idea, proposal or design named by the user when asked (by the user, a supervising agent, or as a scheduled end-of-task check). Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only the verdict.
+Run on the idea, proposal or design named by the user when asked, from another workflow, or proportionally before major research or design commitments; skip on quick questions, minor tweaks or settled implementation plans. Inside a larger task, run in a fresh subagent and return only the verdict.
 
 ## Steps
 
@@ -13,6 +13,13 @@ Run this on the idea, proposal or design named by the user when asked (by the us
 3. **Repair what can be repaired** while keeping the promising part: a narrower claim, a simpler version, a different implementation. If the fix needs a new design, offer `sit` (if installed). Do not rescue a premise that has no support.
 4. **Name the check.** For each doubt left: the comparison, experiment, prototype or literature search that would settle it, and its cost. Look things up when a claim of novelty or feasibility matters and the tools are there; never assert originality from memory.
 5. **Verdict,** in words: what is promising, what is doubtful, what to do next and why. No scores. Depth follows the stakes: a lunch idea gets a paragraph, a grant idea gets the checks run.
+
+## Calibration (Bad, better, best)
+
+| Axis | Bad | Better (clean average) | Best (Heilmeier / Strong Inference) |
+|---|---|---|---|
+| **Diagnosis** | Cheerleading or dumping 8 equal-weight edge-case risks | Balanced pros/cons list with a cautious recommendation | Isolates the 1 or 2 load-bearing assumptions whose failure kills the premise outright, separated from routine execution wrinkles |
+| **Check & repair** | Recommending an open-ended pilot/MVP, or bolting caveats onto a broken premise | Suggests a small validation study and minor scope trims | Names the cheapest falsifying test (cost, comparator, explicit kill threshold) before building; salvages any working sub-claim or drops an unsupported premise plainly |
 
 ## Subagents
 

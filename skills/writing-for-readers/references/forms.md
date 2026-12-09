@@ -2,6 +2,16 @@
 
 What each kind of reader needs first, and what to leave out. The rules in `SKILL.md` still apply. For a paper see `paper.md`; for a rebuttal use `academic-rebuttal`.
 
+## Calibration (Bad, better, best)
+
+Frontier models easily clear **Bad** and stop at **Better (clean average)**. Aim for **Best**:
+
+| Axis | Bad | Better (clean average) | Best (Williams / GOV.UK / Economist) |
+|---|---|---|---|
+| **Lead & scale** | Throat-clearing opener or bare numbers without context | Clean finding with one number and a baseline | Phenomenon is the subject of sentence 1; delta sits against a decision benchmark (chance, ceiling, target, cost), with the new point in the closing stress position |
+| **Precision & limits** | Stacked hedges or boilerplate "Limitations" tail | Direct claim with a polite generic caveat | Plain verbs for actions, exact domain terms where precision earns its keep; limits stated as the exact regime boundary where the claim stops holding |
+| **Stance & rhythm** | Symmetric "both sides have merits" or abstract filler | Polite, buzzword-free prose in uniform medium sentences | Varied sentence length anchored in concrete particulars; commits to one default with the observable condition that reverses it |
+
 ## README
 
 The reader asks, in this order: what is this, is it for me, how do I run it?

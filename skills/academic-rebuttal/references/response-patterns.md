@@ -2,6 +2,11 @@
 
 Fill every `[...]` from supplied evidence or leave it as a visible placeholder.
 
+| Model default | Sharp rebuttal craft |
+|---|---|
+| Burying the answer under thanks, appeasing minor nits first, or promising unrun future experiments | Write for the neutral decision-maker: merge shared fatal/major concerns first in `direct verdict -> matched evidence -> exact revision` order |
+| Softening noisy, mixed or null new evidence into tentative positive claims | State the exact outcome plainly and turn a null or mixed check into a tighter, defensible claim boundary |
+
 ## Opening summary
 
 > We thank the reviewers for their careful feedback. They recognize [strength 1] (R1, R2) and [strength 2] (R3). The main concerns are (1) [concern], (2) [concern] and (3) [concern]. We address these below with new evidence and concrete revisions.

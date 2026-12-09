@@ -21,7 +21,7 @@ If the story or significance is still unclear, run `paper-reality-check` (if ins
 
 ## 3. Cut what doesn't change the assessment
 
-Keep a strength, weakness or question only if it affects the assessment or was asked for. A main concern gives the observation, where it is, and why it matters. Merge repeats. Cut cosmetic complaints, peripheral experiments, generic citation demands and lists of every possible baseline; a requested proofreading list goes apart from the rationale.
+Keep a strength, weakness or question only if it affects the assessment or was asked for. A main concern gives the observation, where it is, and why it matters; cite exact prior work and overlap for any novelty objection, and do not penalize a new problem formulation purely for immature polish. Merge repeats. Cut cosmetic complaints, peripheral experiments, generic citation demands and lists of every possible baseline; frame any requested experiment or question conditionally on what answer would change the rating. A requested proofreading list goes apart from the rationale.
 
 Keep the qualifications that change the truth: what was tested, what is unknown, how sure the evidence is. Turn an empty hedge into a precise boundary or a question, and don't harden an uncertain claim to sound decisive. The prose follows `writing-for-readers` (if installed): no ritual praise, filler or stacked hedges; finding first, then evidence, then consequence. Keep truthful authorship and AI-use disclosures.
 

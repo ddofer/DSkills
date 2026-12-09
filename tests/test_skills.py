@@ -47,13 +47,13 @@ class TestSkillMetadata(unittest.TestCase):
                     resolved = (sf.parent / target).resolve()
                     self.assertTrue(resolved.exists(), f'{sf}: broken link {target}')
 
-    def test_heavy_skills_guard_implicit_invocation(self):
+    def test_heavy_skills_guard_routine_turns(self):
         for name in ('idea-audit', 'skim-review', 'paper-reality-check', 'council'):
             txt = (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8')
             fm = re.match(r'^---\r?\n(.*?)\r?\n---', txt, re.S).group(1)
-            self.assertIn('Not on your own initiative', fm, f'{name}: missing frontmatter guard')
+            self.assertIn('skip', fm.lower(), f'{name}: missing routine-turn skip guard in frontmatter')
         yaml_txt = (ROOT / 'skills/paper-reality-check/agents/openai.yaml').read_text(encoding='utf-8')
-        self.assertIn('allow_implicit_invocation: false', yaml_txt)
+        self.assertIn('allow_implicit_invocation: true', yaml_txt)
 
 
 class TestProseLint(unittest.TestCase):
