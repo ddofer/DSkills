@@ -5,7 +5,9 @@ Skills for Claude Code, Codex and other agents that read the [Agent Skills](http
 | Skill | What it does | Starts |
 |---|---|---|
 | `writing-for-readers` | Clear writing for a reader who wasn't there: one message, the finding first, words before numbers, plain sentences with no filler, hedges or invented labels. Includes an editing-pass guide, paper rules, and short rules for READMEs, reports, reviews and status messages | On a final report or artifact a person will read, or when you ask |
-| `deslop` | Removes AI tells from a text that is already clear | When you ask for it, or `/deslop <file or text>` |
+| `deslop` | Removes AI tells and jargon inflation from prose that is already clear | When you ask for it, or `/deslop <file or text>` |
+| `visual-deslop` | Removes visual and UI AI slop from web UIs, dashboards, HTML pages, slide decks, diagrams and non-data graphics, with Bad/Good/Best craft calibration | When building, reviewing or cleaning up a UI, page, deck or graphic, or `/visual-deslop <target>` |
+| `tufte-data-viz` | Clear, honest quantitative charts, plots, statistical figures and report tables: low clutter, direct labels, small multiples and colorblind-safe color | When designing, scripting or reviewing charts, plots or data tables, or `/tufte-data-viz <target>` |
 | `academic-rebuttal` | Triages peer reviews, says whether to rebut or resubmit, ranks the experiments, then drafts or checks the rebuttal | When you share reviews |
 | `sit` | Systematic Inventive Thinking: change the structure of what you have first, then ask what the change is good for | When you ask to brainstorm or invent, or `/sit <goal or trade-off>` |
 | `idea-audit` | The doubt that decides whether an idea is worth pursuing, and the cheapest check that settles it | When you ask to vet an idea, or `/idea-audit <idea>` |
@@ -27,7 +29,7 @@ curl -fsSL https://raw.githubusercontent.com/ddofer/DSkills/main/install.sh | ba
 
 This clones the repo to `~/DSkills` (or pulls it) and links each skill into `~/.claude/skills` and `~/.agents/skills`. Run it again to update. Start a new agent session afterwards.
 
-The link step is `link.sh`. It skips a real folder with a skill's name and replaces a symlink with that name. To install one skill, copy its folder instead; `results-page` needs `writing-for-readers`, and `council` or `hybrid` need `codex-workers`.
+The link step is `link.sh`. It skips a real folder with a skill's name and replaces a symlink with that name. To install one skill, copy its folder instead; `results-page` pairs with `writing-for-readers`, `tufte-data-viz` and `visual-deslop`, and `council` or `hybrid` need `codex-workers`.
 
 ## Codex skills
 

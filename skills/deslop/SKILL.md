@@ -1,22 +1,23 @@
 ---
 name: deslop
-description: Removes AI tells from a text after it has been made clear. Use when asked, or on /deslop <file or text>.
+description: Removes AI tells from prose (run writing-for-readers first on rough drafts). Use when asked to deslop or humanize text, or on /deslop <file or text>. For UIs, HTML pages, slides or graphics use visual-deslop.
 argument-hint: "<file or text>"
 ---
 
 Target: $ARGUMENTS
 
-These habits mark text as machine-written. Most of them do not make it harder to read, so make the text clear first with `writing-for-readers`. That pass already removes "not X, but Y", significance bolted onto a fact, chat leftovers, em dashes, stacked hedges, vague nouns and a new word for the same thing. Never trade clarity for a tell.
+These habits mark text as machine-written. Most of them do not make it harder to read, so make the text clear first with `writing-for-readers`. That pass already removes "not X, but Y", significance bolted onto a fact, chat leftovers, em dashes, stacked hedges, vague nouns, project jargon, overloaded ordinary words, compressed syntax and a new word for the same thing. Never trade clarity for a tell.
 
 Then read the piece aloud in your head, aiming for spare, concrete prose (Hemingway over corporate polish). The test for each sentence: would a blunt, fluent researcher write it this way? Treat the cues below as suggestions, not a rigid ban list; keep anything that clearly works better as written.
 
 ## Strong tells (usually worth cutting)
 
 - **Words that spiked with LLMs:** delve, tapestry, testament, realm, pivotal, intricate, meticulous, multifaceted, underscore, showcase, foster, bolster, garner, seamless, vibrant, transformative; "landscape" and "navigate" used as figures of speech.
+- **Jargon inflation:** replacing plain words with stiff academic or corporate substitutes ("remained invariant" for "did not change", "exhibited elevated" for "had higher", "utilize", "facilitate", "operationalize", or "framework", "paradigm", "methodology" for a small script or step). Keep technical terms that carry exact meaning for the reader.
 - **Stock openers and closers:** "In today's fast-paced world", "In the ever-evolving landscape of", "At its core", "When it comes to", "In conclusion", "Ultimately", "The journey doesn't end here".
 - **Hooks:** "But here's the kicker", "Here's the thing", "Let's dive in", "Let that sink in".
 - **A last line shaped like a quotation:** "In the end, the question isn't what the model can do. It's what we do with it."
-- **Decoration:** emoji on headings or bullets, Unicode bold, mechanical title-case headings (sentence case usually reads cleaner unless the venue requires title case).
+- **Decoration:** emoji on headings or bullets, Unicode bold, mechanical title-case headings (use sentence case unless the venue requires title case).
 - **Sources that can't be found:** a citation, quote or "experts say" with nothing behind it. This one is also an error; check every reference.
 
 ## Weak tells (edit when several stack up)
@@ -32,6 +33,8 @@ Then read the piece aloud in your head, aiming for spare, concrete prose (Heming
 ## How
 
 - When asked to review, show a short before/after table of the worst cases. When asked to edit, edit, then check that no number, citation or reference was lost.
+- If running `/deslop` standalone without `writing-for-readers`, also run a jargon pass: replace insider nicknames, undefined acronyms and stiff substitutes with plain words the reader uses. When a bad label comes from code, tables or templates, fix it at the source (see `writing-for-readers/references/editing-pass.md` if installed).
 - Don't trade one habit for another. If every cut clause becomes ", because…", that is the new tell.
 - Don't add typos, slang or forced quirks to seem human. What shows a person wrote it is the particular: the real name, the date, the number, the example, and an opinion stated outright.
 - Don't promise that the text will pass a detector. Detectors misfire on clear, careful writing.
+- For AI tells in UIs, slides or graphics, use `visual-deslop`.

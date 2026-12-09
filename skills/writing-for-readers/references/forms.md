@@ -52,5 +52,6 @@ The reader was not watching. They want the outcome, then what they must do. If t
 
 ## Slides
 
-- One message per slide. Use a short takeaway claim or a crisp noun phrase as the title, depending on the deck and audience; the body is its evidence, usually one figure.
+- One message per slide. Use a short claim (decision decks) or noun phrase (reference decks) as the title; the body is its evidence, usually one figure.
 - Cut whatever you will not talk about.
+- For slide layout and visual cleanup, use `visual-deslop` if it is installed.

@@ -1,6 +1,6 @@
 ---
 name: writing-for-readers
-description: Clear writing for a reader who wasn't there. What to say, in what order, in plain sentences with no filler, hedges or invented labels. Use on a final report or artifact a person will read (reports, papers, abstracts, reviews, plans, summaries, captions, slides, emails, READMEs), once on the finished piece and not after every edit; for a short in-session reply it is your call. Also use for an editing, proofreading or cleanup pass on a draft, when asked to make text plainer, clearer, shorter, de-jargoned or less hedged, or to answer "what does X mean?".
+description: Clear writing for a reader who wasn't there. What to say, in what order, in plain sentences with no filler, hedges or invented labels. Use on a final report or artifact a person will read (reports, papers, abstracts, reviews, plans, summaries, captions, slide copy, emails, READMEs), once on the finished piece and not after every edit; for a short in-session reply it is your call. Also use for an editing, proofreading or cleanup pass on a draft, when asked to make text plainer, clearer, shorter, de-jargoned or less hedged, or to answer "what does X mean?".
 ---
 
 # Writing for readers
@@ -34,7 +34,7 @@ Treat everything below as suggestions and defaults, not hard rules or a ban list
 
 ## Content
 
-- **Words first, then the one number.** State each finding in words, then give the number a reader would quote and what to compare it with: "25.6% accuracy (chance is 10%)". Say how big a finding is, even when small. Intervals, p-values, per-group values and second estimates go where a reader checks them, in the results or a table, not in an abstract, summary, message or caption. The exception is one that changes the reading: an interval that includes zero, a small denominator, a subgroup that goes the other way. Say that one, in words or as a number, wherever the claim stands alone. Without the interval, the words carry its certainty: "a clear gain", "cannot be told from zero". Where an exact figure adds nothing for this reader, words are better: "about twice as fast", "on most tasks", "no clear difference".
+- **Words first, then the one number.** State each finding in words, then give the number a reader would quote and what to compare it with: "25.6% accuracy (chance is 10%)". Say how big a finding is, even when small. Intervals, p-values, per-group values and second estimates go where a reader checks them, in the results or a table, not in an abstract, summary, message or caption (keep them in a standalone summary that has no results section or table). The exception is one that changes the reading: an interval that includes zero, a small denominator, a subgroup that goes the other way. Say that one, in words or as a number, wherever the claim stands alone. Without the interval, the words carry its certainty: "a clear gain", "cannot be told from zero". Where an exact figure adds nothing for this reader, words are better: "about twice as fast", "on most tasks", "no clear difference".
 - **Show one real example** per finding. Keep case studies, surprises and checked negative results.
 - **Explain a method once, where it first shows up:** one line on how; why only where the reader would otherwise ask or be misled. Disclose exclusions that define the population or denominator; don't defend routine choices.
 - **State a limit or counterpoint once, beside the claim it limits**, and only if it changes what the reader should believe. Keep conditions that define the result ("in 2024 only"). A single near-miss under a robustness check does not demote a headline; a reversal does.
@@ -49,7 +49,7 @@ Treat everything below as suggestions and defaults, not hard rules or a ban list
 
 ## Sentences
 
-- **Who did what.** The actor is the subject and its action is the verb. An action hidden in a noun makes the reader rebuild the sentence: "An evaluation of both models was performed following the completion of training" becomes "After training, we evaluated both models." The same goes for "performs the ranking of" (ranks), "it is X that" and "the fact that". Use the passive only when the actor does not matter.
+- **Who did what.** The actor is the subject and its action is the verb. An action hidden in a noun makes the reader rebuild the sentence: "An evaluation of both models was performed following the completion of training" becomes "After training, we evaluated both models." The same goes for "performs the ranking of" (ranks), "it is X that" and "the fact that". Give human actions to people or methods ("we argue", "the regression shows"), not inanimate objects ("the table argues", "the analysis suggests"). Use the passive only when the actor does not matter.
 - **One idea per sentence.** Judge by meaning, not punctuation. Split where the reader would have to hold two claims at once; keep a tight pair together ("X rises while Y stays flat").
 - **Point first.** Put the point in the main clause and reach its verb within a few words. Reasons, conditions and exceptions follow, or get their own sentence. End on the new or important word.
   - Before: "Given that the two stores ran the same promotion and differ only in page layout, the fact that their weekly sales matched in 10 of 12 weeks means the layout does not matter."
@@ -58,13 +58,13 @@ Treat everything below as suggestions and defaults, not hard rules or a ban list
   - Before: "The redesigned flow's Q3 mobile returning-user median checkout time fell 12%."
   - After: "We looked at returning customers on phones, July to September. With the new checkout, half of them finished in a time 12% shorter than before."
 - **Parallel things in parallel form.** Compared items get the same words in the same order: "the new page gains 3 points; the old page loses 1", not "the new page gains 3 points. For the old page there was a 1-point drop."
-- **Short is not compressed.** Cut ideas, not the small words that connect them. Keep the articles, the verbs and the "because". No note form; no arrow, slash or "+" standing in for a verb; no abbreviation the reader was never given. Test: can it be read aloud as a sentence?
+- **Short is not compressed.** Cut ideas, not the small words that connect them. Keep the articles, the verbs, "that" in object clauses when dropping it causes a double-take ("we found that X predicts Y"), and the "because". Don't force nouns into verbs ("hold out the test set", not "lockbox the test set"). No note form; no arrow, slash or "+" standing in for a verb; no abbreviation the reader was never given. Test: can it be read aloud as a sentence?
   - Before: "small → large model: gain +0.02 → +0.10 (rerun spread ±0.005, so real)."
   - After: "The gain rises from +0.02 for the small model to +0.10 for the large one. Repeat runs differ by only ±0.005."
 
 ## Words
 
-- **Say it the ordinary way.** Use what someone outside the project would call it, or the field's standard term ("odds ratio", "95% interval"). Never a name you invented: a project nickname ("the dial", "bucket B"), or a phrase built on the spot from abstract nouns ("the training-completion boundary" for "when training ends", "compute resource" for a GPU). Test: would the reader say it this way themselves?
+- **Say it the ordinary way.** Use what someone outside the project would call it, or the field's standard term ("odds ratio", "95% interval"). Cut insider jargon where a plain phrase says the same thing to this reader, and never use a name you invented: a project nickname ("the dial", "bucket B"), a common word given a private project meaning ("lockbox", "rung"), or a phrase built on the spot from abstract nouns ("the training-completion boundary" for "when training ends", "compute resource" for a GPU). Define a needed term once, or rename it. Test: would the reader say it this way themselves?
 - **Name the specific thing.** A word the reader can neither picture nor check tells them nothing. "Performance improved" becomes "accuracy rose from 71% to 74%"; "several factors" become the factors; "studies show" becomes the study; "is associated with" becomes the relationship, unless a correlation is all you have.
 - **Every "this", "it" and "they" points at one noun** the reader has just read. If two nouns could fit, or the pointer stands for a whole paragraph, repeat the noun: "This shows" becomes "This drop shows".
 - **No metaphor standing in for a measurement:** "raises the odds", not "pays", "lifts" or "flattens", unless that word is the measured quantity. A figure of speech must survive being read literally; "a backbone that fuels the landscape" does not.
@@ -80,7 +80,7 @@ Each of these sounds like content and adds none.
 - **Defensive setups.** Start with the action: "To check that X does not carry Y, we added Z" becomes "We added Z". Cut asides that answer an objection nobody raised ("so this cell is not a test"). Keep the purpose of a control when the reader needs it to read the result.
 - **Announce, then say.** "Removing them is expected to lower the estimate. It lowers it to 1.2" becomes "Removing them lowers the estimate to 1.2". Same for colon reveals ("The key finding is clear: …"), signposts ("It is worth noting that", "Let's break this down") and "notably", "importantly", "crucially".
 - **Verdicts and sales talk:** "the results reveal a nuanced picture", "plays a pivotal role", "these results are promising", "a powerful, seamless pipeline". Say what was found or what the thing does, and how big or how fast; the reader will judge.
-- **Trailing "-ing" comments:** ", underscoring the importance of…", ", highlighting…", ", making it ideal for…". The tail restates or inflates the main clause. Cut it. A real consequence gets its own sentence and its evidence.
+- **Trailing "-ing" comments:** ", underscoring the importance of…", ", highlighting…", ", making it ideal for…". The tail restates or inflates the main clause. Cut the wrapper; if a real consequence or method detail is buried inside, give it its own plain sentence and evidence.
 - **Recaps.** A closing sentence or paragraph that repeats what was just said ("Overall, …", "In summary, …"). Stop after the last new thing.
 - **Rhythm standing in for content.** A contrast nobody raised ("not X, but Y" when no one claimed X; a reflexive "not only"), a list padded to three, a rhetorical question before the answer, a paragraph opened with "Moreover" or "Furthermore". State the central contrast once. Let the order of sentences carry the connection, and write "because", "so" or "but" where the reader could not guess the link.
 - **Slogans, fragments and staccato:** "Same data. Different questions." Write a plain sentence, and join short sentences that make one argument.
@@ -98,6 +98,7 @@ Each of these sounds like content and adds none.
 - Decode every colour, marker, error bar and abbreviation in the figure or its caption, and give the units.
 - Show all subsets, or state the rule that picked them.
 - Keep figure titles brief: a short noun phrase naming what is shown, or a short takeaway claim when a report or slide chart stands alone. The caption or legend says how to read it without repeating the methods or what the axes, legend and panel titles already show. A figure title that repeats its axis label goes.
+- For chart design, color and visual craft, follow `tufte-data-viz` if it is installed.
 
 ## Before you hand it over
 

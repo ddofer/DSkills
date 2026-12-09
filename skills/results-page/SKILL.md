@@ -34,11 +34,11 @@ The reader is **cold**: they know the field, not the project, and decide from th
    - a **number check**: every number and causal word against its source, flagging overstatement;
    - a **cold-reader audit**: every term with where it is first used and where it is defined, plus sentences that stumble and what a PI would still miss.
 
-   Apply every item or state why not. Repeat until both return only nitpicks.
+   Apply every item or state why not. Repeat up to two rounds, and note any remaining unresolved items in the final report.
 6. **Publish** the page, commit its source with the figure script, and report the link, what changed, and anything left unverified.
 
 ## Rules
 
 - Define each term, acronym, model and dataset in plain words where it first appears, including in the bottom line, which comes before the definitions.
 - Say plainly when the main hypothesis failed.
-- Prose follows `writing-for-readers`; where its report order and the order above differ, the order above wins for this page; figures follow `tufte-data-viz` if it is installed.
+- Prose follows `writing-for-readers`; where this skill sets page order, captions or preregistration disclosures, this skill wins; figures follow `tufte-data-viz` and page layout follows `visual-deslop` if installed.
