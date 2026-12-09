@@ -10,7 +10,7 @@ Modular skills for Claude Code, Codex and other agents that read the [Agent Skil
 |---|---|---|
 | `writing-for-readers` | Clear writing for a reader who wasn't there: finding first, plain sentences, contextual de-jargoning and no filler or hedges. Includes an editing-pass guide, paper rules, and form notes for READMEs, reports, reviews, status messages and slides | Once on a finished piece a person will read, or when you ask |
 | `deslop` | Removes AI tells and stiff jargon inflation from prose | When you ask, or `/deslop` |
-| `visual-deslop` | Removes visual and UI AI slop from web UIs, dashboards, HTML pages, slide decks, diagrams and non-data graphics, with Bad/Good/Best craft anchors | When building, reviewing or cleaning up a UI, page, deck or graphic, or `/visual-deslop` |
+| `visual-deslop` | Removes visual and UI AI slop from web UIs, dashboards, HTML pages, slide decks, diagrams and non-data graphics, with Bad/Better/Best craft anchors | When building, reviewing or cleaning up a UI, page, deck or graphic, or `/visual-deslop` |
 | `tufte-data-viz` | Analytical data visualization: clear, honest charts, plots, statistical figures and tables with low clutter, direct labels, small multiples and varied colorblind-safe color | When designing, scripting or reviewing charts, plots or tables, or `/tufte-data-viz` |
 
 ### Thinking and vetting (universal)
@@ -37,7 +37,7 @@ Modular skills for Claude Code, Codex and other agents that read the [Agent Skil
 | `codex-workers` | Claude plans and integrates; Codex workers handle long reading, debugging and bounded edits | When you ask for Codex to do the work, or `/codex-workers` |
 | `council` | A Codex view next to Claude's: second opinion, focused adversarial review, independent attempts or judge | When asked, `/council`, or pre-authorized review steps (offered on high-stakes calls) |
 
-An experimental Claude Code Workflow skill mixing Claude and Codex stages lives in [`experimental/hybrid`](experimental/hybrid/SKILL.md) (requires Claude Code's native Workflow tool and its `workflow-authoring` skill).
+An experimental Claude Code Workflow skill mixing Claude and Codex stages lives in [`experimental/hybrid`](experimental/hybrid/SKILL.md) (requires Claude Code's native Workflow tool and its `workflow-authoring` skill; opt in with `ln -sfn "$(pwd)/experimental/hybrid" ~/.claude/skills/hybrid`).
 
 `results-page` is manual-only (`/results-page`). Heavy skills are calibrated, not hard-blocked:
 

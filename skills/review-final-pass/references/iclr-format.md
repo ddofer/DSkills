@@ -31,6 +31,10 @@ Honor actual field limits. Otherwise use a compact summary paragraph, one or two
 
 For a rebuttal follow-up, explain what changed, what remains consequential, and the resulting assessment in the requested length. Remove obsolete complaints. Do not repeat the full original review.
 
+## AC notes and meta-reviews
+
+For an Area Chair meta-review or note, state the recommendation rationale directly, synthesize where reviewers agreed or disagreed against the paper and rebuttal evidence (rather than counting votes), and keep confidential AC-to-SAC comments strictly out of author-facing fields.
+
 ## Primary guidance
 
 [ICLR 2027 Reviewer Guidelines](https://iclr.cc/Conferences/2027/ReviewerGuidelines) ask for rigorous, open-minded, concise reviews focused on points likely to change the decision. The page contains older example reviews; use the current instructions and supplied form rather than copying their exhaustive lists.

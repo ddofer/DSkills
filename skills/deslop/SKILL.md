@@ -4,8 +4,6 @@ description: Removes AI tells and stiff jargon inflation from prose (use writing
 argument-hint: "<file or text>"
 ---
 
-Run on the file or text named by the user (or active in the conversation).
-
 These habits mark text as machine-written. Most of them do not make it harder to read, so make the text clear first with `writing-for-readers` (if installed). That pass already removes "not X, but Y", significance bolted onto a fact, chat leftovers, em dashes, stacked hedges, vague nouns, project jargon, overloaded ordinary words, compressed syntax and a new word for the same thing. Never trade clarity for a tell.
 
 Then read the piece aloud in your head, aiming for spare, concrete prose (Hemingway over corporate polish) fitted to the reader's domain. The test for each sentence: would a blunt, fluent colleague in this field write it this way? Treat the cues below as suggestions, not a rigid ban list; keep anything that clearly works better as written.
@@ -33,7 +31,8 @@ Then read the piece aloud in your head, aiming for spare, concrete prose (Heming
 ## How
 
 - When asked to review, show a short before/after table of the worst cases. When asked to edit, edit, then check that no number, citation or reference was lost.
-- Run a contextual jargon pass alongside the tells: cut insider nicknames, undefined acronyms and stiff substitutes that obscure meaning for this reader, while keeping standard domain terms the audience expects. When a bad label comes from code, tables or templates, fix it at the source (see `writing-for-readers/references/editing-pass.md` if installed).
+- For a quick automated sweep on `.md`, `.tex`, `.rst` or `.txt`, run `python3 <writing-for-readers folder>/scripts/prose_lint.py <file> [--em-dash]` (if installed).
+- If running standalone without `writing-for-readers`, also run a contextual jargon pass alongside the tells: cut insider nicknames, undefined acronyms and stiff substitutes that obscure meaning for this reader, while keeping standard domain terms the audience expects. When a bad label comes from code, tables or templates, fix it at the source (see `writing-for-readers/references/editing-pass.md` if installed).
 - Don't trade one habit for another. If every cut clause becomes ", because…", that is the new tell.
 - Don't add typos, slang or forced quirks to seem human. What shows a person wrote it is the particular: the real name, the date, the number, the example, and an opinion stated outright.
 - Don't promise that the text will pass a detector. Detectors misfire on clear, careful writing.

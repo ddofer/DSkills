@@ -2,16 +2,6 @@
 
 What each kind of reader needs first, and what to leave out. The rules in `SKILL.md` still apply. For a paper see `paper.md`; for a rebuttal use `academic-rebuttal`.
 
-## Calibration (Bad, better, best)
-
-Frontier models easily clear **Bad** and stop at **Better (clean average)**. Aim for **Best**:
-
-| Axis | Bad | Better (clean average) | Best (Williams / GOV.UK / Economist) |
-|---|---|---|---|
-| **Lead & scale** | Throat-clearing opener or bare numbers without context | Clean finding with one number and a baseline | Phenomenon is the subject of sentence 1; delta sits against a decision benchmark (chance, ceiling, target, cost), with the new point in the closing stress position |
-| **Precision & limits** | Stacked hedges or boilerplate "Limitations" tail | Direct claim with a polite generic caveat | Plain verbs for actions, exact domain terms where precision earns its keep; limits stated as the exact regime boundary where the claim stops holding |
-| **Stance & rhythm** | Symmetric "both sides have merits" or abstract filler | Polite, buzzword-free prose in uniform medium sentences | Varied sentence length anchored in concrete particulars; commits to one default with the observable condition that reverses it |
-
 ## README
 
 The reader asks, in this order: what is this, is it for me, how do I run it?
@@ -35,6 +25,16 @@ The reader decides something from this page: whether to believe the result and w
 - Then the limits that change what to believe, next steps and, in a long report, a short glossary.
 - Leave out the order things were done in, dead ends (unless knowing one saves the reader the same trip), checks that changed nothing, and file paths. Sources go in a list at the end.
 - A section of a report is short: its claim, the evidence, what it means.
+
+### Calibration (Bad, better, best)
+
+Aim for **Best** (not just clean-average prose):
+
+| Axis | Bad | Better (clean average) | Best (Williams / GOV.UK / Economist) |
+|---|---|---|---|
+| **Lead & scale** | Throat-clearing opener or bare numbers without context | Clean finding with one number and a baseline | Phenomenon is the subject of sentence 1; delta sits against a decision benchmark (chance, ceiling, target, cost), with the new point in the closing stress position |
+| **Precision & limits** | Stacked hedges or boilerplate "Limitations" tail | Direct claim with a polite generic caveat | Plain verbs for actions, exact domain terms where precision earns its keep; limits stated as the exact regime boundary where the claim stops holding |
+| **Stance & rhythm** | Symmetric "both sides have merits" or abstract filler | Polite, buzzword-free prose in uniform medium sentences | Varied sentence length anchored in concrete particulars; commits to one default with the observable condition that reverses it |
 
 ## Review of a proposal, design doc, plan or pull request
 

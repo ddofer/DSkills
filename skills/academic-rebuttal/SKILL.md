@@ -1,6 +1,6 @@
 ---
 name: academic-rebuttal
-description: Triages academic peer reviews, ranks rebuttal experiments and drafts or checks author responses to reviewers. Use when the user shares peer reviews, reviewer scores or a rebuttal deadline, or asks whether to rebut or resubmit.
+description: Triages academic peer reviews, ranks rebuttal experiments and drafts or checks author responses to reviewers. Use when the user shares peer reviews, reviewer scores or a rebuttal deadline, asks whether to rebut or resubmit, or wants a response drafted or checked.
 ---
 
 # Academic rebuttal

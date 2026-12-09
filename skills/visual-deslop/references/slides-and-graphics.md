@@ -19,14 +19,14 @@ If a specialized scientific-figure skill is already active in the session, defer
 - **Clipped text and colliding labels:** text overflowing boxes, labels crossing arrows, tiny rotated text or zero padding. **Prefer:** comfortable padding, horizontal readable text, and visual inspection of the render. In SVG, `<text>` does not auto-wrap: use explicit `<tspan>` lines (about `0.6em` per character), shorten connectors by arrowhead length so arrows touch borders cleanly, and add a halo (`paint-order: stroke`) behind labels crossing lines.
 - **Clipart and fake data curves:** generic icons standing in for real objects, or wavy curves invented without real values. **Prefer:** accurate shapes or clean simple blocks, and arrows or labeled sketches for qualitative trends.
 
-## Bad, good and best examples
+## Bad, better and best examples
 
 **1. Technical or executive slide**
 - *Bad:* Title `"Migration Update"`; three identical blue-striped cards with emojis and four sentences each.
-- *Good:* Title `"Edge migration cut tail latency"`; three short bullets beside a clean before/after chart.
+- *Better (clean average):* Title `"Edge migration cut tail latency"`; three short bullets beside a clean before/after chart.
 - *Best:* *Assertion-Evidence* + *FT* clarity: title states the claim (`"Moving checkout to edge workers cut 99th-percentile latency from 420ms to 68ms"`); one large before/after plot with direct labels and a marked 100ms target line carries the slide; a quiet bottom line states the trade-off (`"+18% compute cost; cold starts handled with warm pools"`).
 
 **2. System architecture or multi-panel concept diagram**
 - *Bad:* 10 differently colored boxes with diagonal crossing arrows, clipped labels, a side color legend, and mismatched panel styles.
-- *Good:* Neutral boxes ordered left to right with orthogonal labeled arrows and shared panel styling.
+- *Better (clean average):* Neutral boxes ordered left to right with orthogonal labeled arrows and shared panel styling.
 - *Best:* *Nature* / clean engineering architecture clarity: left-to-right flow across faint dashed trust or subsystem regions (`Public Edge`, `Core Services`, `Storage`), consistent color and shape per entity across panels, one accent tracing the focal path, and solid vs dashed labeled arrows separating synchronous calls from async events.

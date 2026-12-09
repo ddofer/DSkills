@@ -19,15 +19,15 @@ if (versions.length) console.log(path.join(base, versions.at(-1), "scripts/codex
 ')
 ```
 
-If `CODEX` is empty, Codex is not installed as a plugin: tell the user to run `/codex:setup` and stop.
+If `CODEX` is empty, Codex is not installed as a plugin: tell the user to run `/codex:setup` (in `council`, stop or offer a clearly labeled same-family Claude pass; in `codex-workers`, fall back to Claude and say so).
 
 ## One task
 
 ```bash
 PROMPT=$(mktemp "${TMPDIR:-/tmp}/codex-prompt.XXXXXX")
+trap 'rm -f "$PROMPT"' EXIT
 # write prompt to "$PROMPT", then:
 cd <repo root> && node "$CODEX" task --json --prompt-file "$PROMPT"
-rm -f "$PROMPT"
 ```
 
 - **Run from the repo root.** Jobs are keyed on the git root of the current directory.
@@ -51,8 +51,13 @@ Launch each task as its own background Bash in the same message. They run concur
 `node "$CODEX" task --resume-last` continues the newest task thread of this repo, so it cannot target one of several workers. `codex exec resume` does not work on a thread the runner started: it fails with `already has an active writer`. If a worker may need its own follow-up, start it without the runner and take `thread_id` from the `thread.started` line of its output (`/codex:status` does not list such a worker):
 
 ```bash
-codex exec --json -s read-only - < "$PROMPT"
-codex exec resume <thread_id> -c 'sandbox_mode="read-only"' -o "$OUT" - < "$DELTA"
+# run from repo root in a background Bash
+PROMPT=$(mktemp "${TMPDIR:-/tmp}/codex-prompt.XXXXXX")
+DELTA=$(mktemp "${TMPDIR:-/tmp}/codex-delta.XXXXXX")
+OUT=$(mktemp "${TMPDIR:-/tmp}/codex-out.XXXXXX")
+trap 'rm -f "$PROMPT" "$DELTA" "$OUT"' EXIT
+cd <repo root> && codex exec --json -s read-only - < "$PROMPT"
+cd <repo root> && codex exec resume <thread_id> -c 'sandbox_mode="read-only"' -o "$OUT" - < "$DELTA"
 ```
 
 Send only what changed; the thread already holds the context. Keep `$OUT` separate from `$PROMPT` / `$DELTA` so `-o` never overwrites the prompt file, and pipe the delta on stdin (`-`) to avoid shell quoting issues. Outside a git repo add `--skip-git-repo-check`, or `resume` exits with "Not inside a trusted directory". `resume` has no `-s` flag and defaults to workspace-write, so the `-c` override is what keeps a read-only worker read-only; drop it only for a worker that is meant to edit. `-o` writes the final message to a file; `resume` does not accept `--color`.
@@ -99,5 +104,5 @@ Check each finding against the source before passing it on: a reviewer told to f
 
 ## Failures
 
-- Runner missing or Codex unauthenticated: send the user to `/codex:setup`; do not improvise another auth path.
+- Runner missing or Codex unauthenticated: send the user to `/codex:setup`; do not improvise another auth path (in `codex-workers`, fall back to Claude and say so; in `council`, stop unless the user wants a same-family fallback).
 - A task that returns nothing or fails: read its log under `/codex:status <job-id>`, retry once with a tighter prompt, then do the work in Claude and say that Codex did not deliver it.

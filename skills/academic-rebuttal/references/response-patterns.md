@@ -1,11 +1,6 @@
 # Response patterns
 
-Fill every `[...]` from supplied evidence or leave it as a visible placeholder.
-
-| Model default | Sharp rebuttal craft |
-|---|---|
-| Burying the answer under thanks, appeasing minor nits first, or promising unrun future experiments | Write for the neutral decision-maker: merge shared fatal/major concerns first in `direct verdict -> matched evidence -> exact revision` order |
-| Softening noisy, mixed or null new evidence into tentative positive claims | State the exact outcome plainly and turn a null or mixed check into a tighter, defensible claim boundary |
+Fill every `[...]` from supplied evidence or leave it as a visible placeholder. Keep brief thanks in the opening summary only; start every concern response directly with the verdict, and turn null or mixed new evidence into an explicit claim boundary.
 
 ## Opening summary
 

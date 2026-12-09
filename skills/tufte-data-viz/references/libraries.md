@@ -21,3 +21,8 @@ Non-obvious library defaults that cause cluttered charts, clipped exports or unr
 - **SVG and CSS:** reserve explicit viewBox margins for direct labels and ticks, apply `font-variant-numeric: tabular-nums` to ticks, callouts and tables, and estimate label widths conservatively (~`0.6em`/char) or measure in a headless browser.
 - **Vega-Lite:** set `"config": {"view": {"stroke": null}}` to drop the default outer frame, pass `actions: false` in `vega-embed` for clean embedded reports, and supply explicit Okabe-Ito hex ranges on categorical color scales.
 - **Plotly:** set `displayModeBar: "hover"` (or `false`) to hide toolbar clutter, clear grey plot backgrounds (`plot_bgcolor: "rgba(0,0,0,0)"`), and customize `hovertemplate` with plain domain labels and rounded units instead of raw variable keys.
+
+## Analytical tables (LaTeX, HTML and Pandas)
+
+- **Rules and alignment:** drop vertical gridlines and heavy boxes (`booktabs` `\toprule`/`\midrule`/`\bottomrule` in LaTeX; hairline row rules and a heavier rule above totals in HTML); left-align text, right-align numbers with `tabular-nums` (or LaTeX `siunitx` `S` columns), and put shared units once in column headers.
+- **Precision and hierarchy:** keep consistent decimal places per column (typically 2 to 3 significant digits), sort rows by the main metric unless categories have a natural order, and mute secondary indices or row actions.

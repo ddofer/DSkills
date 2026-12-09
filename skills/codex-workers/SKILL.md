@@ -1,12 +1,10 @@
 ---
 name: codex-workers
-description: Claude plans and integrates while Codex workers handle long reading, debugging and bounded edits through the Codex plugin. Use when asked to delegate work to Codex or save Claude tokens.
+description: Claude plans and integrates while Codex workers handle long reading, debugging and bounded edits through the Codex plugin. Use when asked to delegate work to Codex or save Claude tokens. Skip small tasks Claude can finish directly in a few tool calls.
 argument-hint: "[--write] <what to get done>"
 ---
 
 Claude keeps the plan, the decisions and the integration. Codex does the long reading, the debugging and the edits in its own session, and returns a short result. If a step needs Claude's context, do it in Claude.
-
-Work on the task named by the user.
 
 ## Steps
 
@@ -19,7 +17,7 @@ Work on the task named by the user.
 
 ## Rules
 
-- One owner of integrated changes: Claude, or one Codex worker with `--write`. Never two writers on one tree.
+- One owner of integrated changes (Claude, or one designated writer). Parallel `--write` workers must touch disjoint files or separate worktrees; never two writers on one worktree.
 - Respect the current permission mode and sandbox; Codex defaults to read-only and `--write` only widens it to the workspace.
 - Record what helps future work (decisions, file locations, git refs) in the reply or the place the repo keeps such notes. No routine logs or status files.
 - If Codex is unavailable, or a worker fails and a single retry with a tighter prompt also fails, do the work in Claude and say so.

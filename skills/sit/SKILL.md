@@ -4,8 +4,6 @@ description: Systematic Inventive Thinking for new ideas and stuck trade-offs. C
 argument-hint: "<what to invent, or the obstacle or trade-off to get past>"
 ---
 
-Work on the goal, problem or trade-off named by the user (or active in the conversation).
-
 ## Steps
 
 1. **Lay out the system.** The goal, or the obstacle and what must stay fixed. Then the parts: components, what each does, their variable properties, and what sits next to the system (data, people, steps, hardware, the environment). For an obstacle, separate real limits (physics, compute, money) from habits and untested assumptions.
@@ -25,8 +23,8 @@ Work on the goal, problem or trade-off named by the user (or active in the conve
 
 | Axis | Bad | Better (clean average) | Best (closed-world TRIZ / SIT) |
 |---|---|---|---|
-| **Trade-offs** | Compromise slider or bolting on a heavy external component | Hybrid workaround softening one side at extra complexity | Separates the conflicting parameter across time, space, scale or condition using existing parts, naming the mechanism and new limit |
-| **Diversity** | 6 surface rewordings of one mechanism with vague gains | 3 plausible variants with brief pros and cons | 2 to 4 mechanistically distinct moves with failure boundaries and cheapest checks, conceding when the conventional baseline wins |
+| **Trade-offs** | Compromise slider or bolting on a heavy external component | Hybrid workaround softening one side at extra complexity | Separates the conflicting parameter across time, space, system level or condition using existing parts, naming the mechanism and new limit |
+| **Diversity** | 6 surface rewordings of one mechanism with vague gains | 3 plausible variants with brief pros and cons | Mechanistically distinct moves with failure boundaries and cheapest checks, conceding when the conventional baseline wins |
 
 ## Subagents
 

@@ -6,8 +6,6 @@ argument-hint: "<file, component, page, deck or graphic>"
 
 # Visual deslop
 
-Apply to the component, page, deck or graphic named by the user (or active in the conversation).
-
 Less is more. Every visual element should help the user read the screen, see real state or take the next step. If a border, badge, gradient or animation does none of those, cut it.
 
 Treat everything here as suggestions and defaults, not a ban list or a fixed house style. Leave taste to your own judgment for the domain: color, gradients, cards, badges, emojis and dense grids all earn their place when the task calls for them. Vary palette and tone by product rather than defaulting to one recurring look, whether dark-mode purple blobs or warm-paper editorial serifs.
@@ -26,7 +24,7 @@ Cutting slop gets you to **Better (clean average)**, where frontier models often
 | Axis | Bad (slop) | Better (clean average) | Best (gold-standard craft) |
 |---|---|---|---|
 | **Hierarchy** | Equal-weight card grid; headline barely larger than body | Clear main area; spacing separates groups before borders | Main content dominates (quiet restraint, or *McMaster-Carr* / timetable aligned density when experts scan fast) |
-| **Decoration** | Nested borders, tiny all-caps section tags, pulsing static dots, filler icons | Extra borders, badges and icons cut; flat surfaces | Lines, color and motion carry meaning only: state changes, grouping or reading path; labels used as a last resort |
+| **Decoration** | Nested borders, tiny all-caps section tags, pulsing static dots, filler icons | Extra borders, badges and icons cut; flat surfaces | Lines, color and motion carry meaning only: state changes, grouping or reading path; cut redundant field prefixes (like "Name:") when value and layout already tell |
 | **Copy** | Developer jargon or stack notes, startup hype, help text repeating a label | Plain labels; internal plumbing cut | *GOV.UK*-plain user language; caveats appear only where they answer a real worry |
 | **Interaction & safety** | Competing primary buttons, mystery disabled controls or uniform modals | One primary button, generic spinner, confirm dialog on delete | Reason beside blocked controls, feedback matched to latency, safety scaled to mistake cost (undo for reversible, typed impact for irreversible) |
 | **Diagram & focus** | Rainbow boxes, crossing edges or unpointed pasted visuals | Neat neutral boxes or clean chart with legend | Dimmed context + one accent on the proving path/region, distinct line styles for link types, direct labels beside parts |

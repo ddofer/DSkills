@@ -23,7 +23,7 @@ SLOP = [
     (r'\b(?:it seems(?: possible)?|arguably|it is worth noting|interestingly|notably|importantly|crucially)\b', 'hedge or filler'),
     (r'\b(?:slightly|somewhat)\b', 'hedge: give the number instead'),
     (r'\b(?:delv\w*|leverag\w*|showcas\w*|nuanced)\b', 'buzzword: use the ordinary word or measured quantity'),
-    (r'^\s*(?:Moreover|Furthermore|Additionally|Overall|In conclusion),', 'transition standing in for content: drop it'),
+    (r'(?:\A\s*|\n[ \t]*\n[ \t]*)(?:Moreover|Furthermore|Additionally|Overall|In conclusion),', 'transition standing in for content: drop it'),
     (r',\s+(?:highlighting|underscoring|emphasi[sz]ing|showcasing|reinforcing|cementing|solidifying|paving the way)\b', 'trailing -ing comment: cut wrapper or give real consequence its own sentence'),
     (r'\b(?:testament to|turning point|setting the stage|pav(?:e|es|ed) the way|(?:ever-)?evolving landscape|plays? an? (?:crucial|key|vital|pivotal) role)\b', 'verdict without content: say what changed and by how much'),
     (r'\b(?:groundbreaking|cutting-edge|game-chang\w+|revolutioni[sz]\w+|seamless(?:ly)?|unparalleled|transformative|world-class|unlock\w* the (?:full )?potential|harness\w* the power)\b', 'sales talk: say what it does'),
@@ -64,6 +64,13 @@ def project_file(path, names):
     return None
 
 
+def strip_tex_noise(text):
+    text = re.sub(r'\\begin\{(verbatim\*?|lstlisting|minted)\}.*?\\end\{\1\}', ' ', text, flags=re.S)
+    text = re.sub(r'\\verb(.)(.*?)\1', ' ', text)
+    text = re.sub(r'(?<!\\)%.*', '', text)
+    return text
+
+
 def plain(text, tex):
     text = re.sub(r'```.*?```', ' ', text, flags=re.S)
     text = re.sub(r'`[^`\n]+`', ' ', text)
@@ -83,6 +90,7 @@ def plain(text, tex):
         text = re.sub(r'[{}$]', ' ', text)
     else:
         text = re.sub(r'^---\s*\n.*?\n---\s*\n', ' ', text, count=1, flags=re.S)
+        text = re.sub(r'^[ \t]*#{1,6}[ \t]+(.+)$', r'\n\n\1\n\n', text, flags=re.M)
         text = '\n'.join(
             ln for ln in text.splitlines()
             if not ln.lstrip().startswith('|')
@@ -95,7 +103,7 @@ def check_text(raw, path, max_words=MAX_WORDS, check_em_dash=False):
     tex = path.suffix.lower() == '.tex'
     text = plain(raw, tex)
     hits = []
-    if tex and re.search(r'\\paragraph\{|^\s*(?:\\item\s*)?\\textbf\{[^}]*\.\}', raw, re.M):
+    if tex and re.search(r'\\paragraph\{|^\s*(?:\\item\s*)?\\textbf\{[^}]*\.\}', strip_tex_noise(raw), re.M):
         hits.append('run-in bold head in a paper: use a heading or a topic sentence')
     if len(re.findall(r'\bnot only\b', text, re.I)) > 1:
         hits.append('repeated "not only": state the contrast once')
@@ -103,7 +111,7 @@ def check_text(raw, path, max_words=MAX_WORDS, check_em_dash=False):
         hits.append('em dash in prose: use a comma or a new sentence')
     for pat, why in SLOP:
         for m in re.finditer(pat, text, re.I | re.M):
-            hits.append(f'"{m.group()}": {why}')
+            hits.append(f'"{m.group().strip()}": {why}')
     words = project_file(path, ('.prose-lint-words.txt', Path('.claude') / 'rejected-words.txt'))
     if words:
         for line in words.read_text(encoding='utf-8', errors='replace').splitlines():
@@ -153,16 +161,21 @@ def run_cli(argv):
     ap.add_argument('--max-words', type=int, default=MAX_WORDS)
     a = ap.parse_args(argv)
     found = 0
+    errors = 0
     for f in a.files:
         path = Path(f).resolve()
-        if not path.exists():
-            print(f'{f}: file not found', file=sys.stderr)
+        if not path.is_file():
+            msg = 'not a regular file' if path.exists() else 'file not found'
+            print(f'{f}: {msg}', file=sys.stderr)
+            errors += 1
             continue
         raw = path.read_text(encoding='utf-8', errors='replace')
         hits = check_text(raw, path, max_words=a.max_words, check_em_dash=a.em_dash)
         for h in hits:
             print(f'{path.name}: {h}')
         found += len(hits)
+    if errors:
+        return 2
     return 1 if found else 0
 
 

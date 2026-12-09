@@ -1,9 +1,10 @@
-"""Print the skim view of a paper: python3 skim_view.py main.tex|report.md [more files]
+"""Print the skim view of a paper: python3 skim_view.py main.tex|report.md|paper.pdf [more files]
 
 What an experienced reader sees first: title, abstract, headings, figure and table captions, the
 first and last paragraph of each section, and the whole conclusion. LaTeX \\input and \\include
 files are followed from the root document directory. PDFs are extracted via pdftotext if installed.
 """
+import argparse
 import re
 import shutil
 import subprocess
@@ -117,7 +118,7 @@ def skim_tex(text):
             plain_p = re.sub(r'[{}]', ' ', plain_p)
             if len(plain_p.split()) >= MIN_PARA_WORDS:
                 ps.append(p)
-        if re.search(r'conclusion|concluding|summary', clean_head, re.I):
+        if re.search(r'\b(?:conclusions?|concluding remarks)\b|^(?:\d+(?:\.\d+)*\.?\s+)?(?:abstract|summary)\s*$', clean_head, re.I):
             for p in ps:
                 yield 'PARA', p
         elif ps:
@@ -153,7 +154,7 @@ def skim_md(text):
             and not p.startswith(('|', '!', '__FENCE_', '---', '***'))
             and len(p.split()) >= MIN_PARA_WORDS
         ]
-        if re.search(r'abstract|summary|conclusion|concluding|tl;dr', clean_head, re.I):
+        if re.search(r'\b(?:conclusions?|concluding remarks|tl;dr)\b|^(?:\d+(?:\.\d+)*\.?\s+)?(?:abstract|executive summary|summary)\s*$', clean_head, re.I):
             for p in ps:
                 yield 'PARA', p
         elif ps:
@@ -165,14 +166,25 @@ def skim_md(text):
 def skim_plain(text):
     """Promote standalone plain-text paper headings (from pdftotext) to Markdown before skimming."""
     out = []
-    heading_re = re.compile(
+    known_re = re.compile(
         r'^(?:Abstract|Introduction|Background|Related Work|Methods?|Methodology|Experiments?|'
         r'Results?|Evaluation|Discussion|Limitations?|Conclusions?|Concluding Remarks|Summary|'
-        r'\d+(?:\.\d+)*\.?\s+[A-Z][^\n]{2,80})$'
+        r'References|Bibliography|Acknowledgements?|Appendix(?:\s+[A-Z0-9][^\n]{0,60})?)$',
+        re.I,
     )
+    numbered_re = re.compile(r'^\d+(?:\.\d+)*\.?\s+[A-Z][^\n]{2,80}$')
+    allcaps_re = re.compile(r'^(?:\d+(?:\.\d+)*\.?\s+)?[A-Z][A-Z0-9 /,&:-]{3,60}$')
     for ln in text.replace('\f', '\n\n').splitlines():
         s = ln.strip()
-        if heading_re.match(s) and not s.endswith('.'):
+        is_known = bool(known_re.match(s)) and (s[0].isupper() or s[0].isdigit())
+        is_numbered = bool(numbered_re.match(s))
+        is_allcaps = (
+            bool(allcaps_re.match(s))
+            and any(c.isalpha() for c in s)
+            and len(s.split()) <= 8
+            and not re.match(r'^(?:TABLE|FIGURE|FIG\.|TAB\.)\b', s)
+        )
+        if (is_known or is_numbered or is_allcaps) and not s.endswith('.'):
             out.append(f'\n## {s}\n')
         else:
             out.append(ln)
@@ -191,15 +203,20 @@ def extract_pdf(path):
     return res.stdout
 
 
-def main():
-    if len(sys.argv) < 2:
-        print('Usage: python3 skim_view.py main.tex|report.md|paper.pdf [...]', file=sys.stderr)
-        sys.exit(1)
-    for arg in sys.argv[1:]:
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description='Extract the skim view (title, abstract, headings, captions, first/last paragraphs, conclusion) from .tex, .md or .pdf files.'
+    )
+    ap.add_argument('files', nargs='+', help='paper or report files (.tex, .md, .pdf)')
+    a = ap.parse_args(argv)
+    for arg in a.files:
         path = Path(arg)
-        if not path.exists():
-            print(f'{arg}: file not found', file=sys.stderr)
-            sys.exit(1)
+        if not path.is_file():
+            msg = 'not a regular file' if path.exists() else 'file not found'
+            print(f'{arg}: {msg}', file=sys.stderr)
+            sys.exit(2)
+        if len(a.files) > 1:
+            print(f'=== {arg} ===\n')
         suf = path.suffix.lower()
         if suf == '.tex':
             items = skim_tex(tex_text(path))

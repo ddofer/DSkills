@@ -66,8 +66,8 @@ while [ $# -gt 0 ]; do
       ;;
     --pack)
       shift
-      [ $# -gt 0 ] && [ "${1#--}" = "$1" ] || { echo "--pack needs a pack name" >&2; exit 1; }
-      while [ $# -gt 0 ] && [ "${1#--}" = "$1" ]; do
+      [ $# -gt 0 ] && [ "${1#-}" = "$1" ] || { echo "--pack needs a pack name" >&2; exit 1; }
+      while [ $# -gt 0 ] && [ "${1#-}" = "$1" ]; do
         pack_skills "$1"
         shift
       done
@@ -75,6 +75,11 @@ while [ $# -gt 0 ]; do
     -h|--help)
       sed -n '2,8p' "$0"
       exit 0
+      ;;
+    -*)
+      echo "unknown option: $1" >&2
+      sed -n '3,7p' "$0" >&2
+      exit 1
       ;;
     *)
       selected+=("$1")
@@ -94,6 +99,16 @@ fi
 
 prune_stale
 
+has_council=0
+has_codex_workers=0
+for name in "${selected[@]}"; do
+  [ "$name" = "council" ] && has_council=1
+  [ "$name" = "codex-workers" ] && has_codex_workers=1
+done
+if [ "$has_council" -eq 1 ] && [ "$has_codex_workers" -eq 0 ] && [ ! -e "$HOME/.claude/skills/codex-workers" ]; then
+  echo "note: council depends on codex-workers; link it too with ./link.sh codex-workers (or ./link.sh --pack codex)" >&2
+fi
+
 for dest in "${dests[@]}"; do
   mkdir -p "$dest"
   for name in "${selected[@]}"; do
@@ -102,7 +117,7 @@ for dest in "${dests[@]}"; do
       echo "skip $name: not found under $src" >&2
       continue
     fi
-    case "$dest:$name" in */.agents/skills:codex-workers|*/.agents/skills:council|*/.agents/skills:hybrid) continue ;; esac
+    case "$dest:$name" in */.agents/skills:codex-workers|*/.agents/skills:council) continue ;; esac
     if [ -e "$dest/$name" ] && [ ! -L "$dest/$name" ]; then
       echo "skip $dest/$name: a real folder is there" >&2
       continue

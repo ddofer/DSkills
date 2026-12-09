@@ -18,22 +18,22 @@ Common machine-generated interface patterns, suggested fixes, and when to keep t
 
 - **One-size AI themes:** default dark neon-purple blurs, or the reverse cliché of warm cream, oversized serifs, terracotta and `//` tags. **Prefer:** palette, surfaces and typography drawn from the product's world; dark themes, bold color and purple all work when they fit the domain or brand.
 - **Dark-mode halation and flat layers:** pure `#000`/`#FFF` contrast or invisible dark shadows. **Prefer:** stepped surface lightness with light 1px borders and softer accents on dark backgrounds.
-- **Sloppy tables, typography and viewport clipping:** left-aligned ragged numbers, faint grey copy, 120-character prose lines, cramped line-height, body text under 15px, bold+italic stacking, more than two font families, or `100vh; overflow: hidden` clipping on laptop (`1280x720`) and mobile screens. **Prefer:** right-aligned `tabular-nums`, shared units once in column headers (or a separate quiet Unit column when rows mix units, as in clinical assays), web body around 15 to 25px with 120 to 145% line-height and 45 to 75 characters per line (+5 to 12% letter-spacing on short all-caps), and clean desktop and narrow-width reflow.
+- **Sloppy tables, typography and viewport clipping:** left-aligned ragged numbers, faint grey copy, 120-character prose lines, cramped line-height, running prose under 15px, bold+italic stacking, more than two font families, or `100vh; overflow: hidden` clipping on laptop (`1280x720`) and mobile screens. **Prefer:** right-aligned `tabular-nums`, shared units once in column headers (or a separate quiet Unit column when rows mix units, as in clinical assays), running web prose around 15 to 25px with 120 to 145% line-height and 45 to 75 characters per line (13 to 14px `tabular-nums` is fine in dense tables and secondary metadata; +5 to 12% letter-spacing on short all-caps), and clean desktop and narrow-width reflow.
 - **Marketing hype and slogans:** startup buzzwords on utilities or login screens. For prose cleanup, use `writing-for-readers` and `deslop` if installed.
 
-## Bad, good and best examples
+## Bad, better and best examples
 
 **1. Status indicator (ops or clinical tool)**
 - *Bad:* Pulsing green dot and hardcoded `OPTIMAL / LIVE` pill in the header.
-- *Good:* Remove fake telemetry; show a badge only on errors.
+- *Better (clean average):* Remove fake telemetry; show a badge only on errors.
 - *Best:* Quiet, non-animated environment bar (`PROD · us-east-1 · synced 14s ago`, instrument-panel restraint) that switches to high-contrast warning state with elapsed downtime and a retry button only when sync drops.
 
 **2. Dense data table**
 - *Bad:* Rounded cards in a grid, or a heavy boxed table with left-aligned ragged decimals, repeated `USD` in every cell and rainbow pills.
-- *Good:* Hairline row dividers, `(USD)` once in the header, consistent decimals, muted normal status.
+- *Better (clean average):* Hairline row dividers, `(USD)` once in the header, consistent decimals, muted normal status.
 - *Best:* High-density clarity (*McMaster-Carr* / *Swiss rail timetable* discipline): right-aligned `tabular-nums`, sortable headers with units, heavier rule above totals, muted resting row actions, and inline detail expansion that keeps scroll and focus.
 
 **3. Empty state and forms**
 - *Bad:* Marketing tagline, disabled `[Select pipeline]` with no picker, three generic feature cards, and a modal to rename one field beside an instant trash icon.
-- *Good:* `"No pipelines yet."` + `[Create pipeline]`; inline rename with Save/Cancel; confirmation modal on delete.
+- *Better (clean average):* `"No pipelines yet."` + `[Create pipeline]`; inline rename with Save/Cancel; confirmation modal on delete.
 - *Best:* *GOV.UK*-plain clarity: one plain sentence on what lives here, primary `[Create pipeline]` + secondary `[Load sample]` or CLI snippet; low-risk edits inline (explicit Save for production config), reversible delete with an undo banner, and typed confirmation only when deletion breaks live dependencies (listed plainly).

@@ -27,7 +27,7 @@ Keep the qualifications that change the truth: what was tested, what is unknown,
 
 ## 4. Fit the form
 
-Each point goes in one field. The summary stays factual; assessment goes in the assessment fields. Write "None" where the form allows it and nothing substantive exists. Ask only questions whose answers could change the assessment, and none the material already answers.
+Each point goes in one field. The summary stays factual; assessment goes in the assessment fields. Write "None" where the form allows it and nothing substantive exists. Cut any question the material already answers.
 
 Ratings, confidence, ethics flags and prose must agree. Keep the user's scores; if corrected evidence contradicts one, flag it and propose a change instead of editing it. Give a recommendation only when asked. Never invent the reviewer's expertise, confidence, ethics findings or AI-use history. Keep a supplied human-written original assessment verbatim; never write or polish it. Mark missing human-only fields for the reviewer, and don't call an incomplete form ready.
 
