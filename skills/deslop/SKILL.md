@@ -13,7 +13,7 @@ Then read the piece aloud in your head, aiming for spare, concrete prose (Heming
 ## Strong tells (usually worth cutting)
 
 - **Words that spiked with LLMs:** delve, tapestry, testament, realm, pivotal, intricate, meticulous, multifaceted, underscore, showcase, foster, bolster, garner, seamless, vibrant, transformative; "landscape" and "navigate" used as figures of speech.
-- **Jargon inflation:** replacing plain words with stiff academic or corporate substitutes ("remained invariant" for "did not change", "exhibited elevated" for "had higher", "utilize", "facilitate", "operationalize", or "framework", "paradigm", "methodology" for a small script or step). Keep technical terms that carry exact meaning for the reader.
+- **Jargon inflation:** replacing plain words with stiff academic or corporate substitutes ("remained invariant" for "did not change", "exhibited elevated" for "had higher", "utilize", "facilitate", "operationalize", or "framework", "paradigm", "methodology" for a small script or step). Judge by audience: keep exact technical terms the reader uses, and never flatten precision into vague or wordy paraphrases.
 - **Stock openers and closers:** "In today's fast-paced world", "In the ever-evolving landscape of", "At its core", "When it comes to", "In conclusion", "Ultimately", "The journey doesn't end here".
 - **Hooks:** "But here's the kicker", "Here's the thing", "Let's dive in", "Let that sink in".
 - **A last line shaped like a quotation:** "In the end, the question isn't what the model can do. It's what we do with it."
@@ -33,7 +33,7 @@ Then read the piece aloud in your head, aiming for spare, concrete prose (Heming
 ## How
 
 - When asked to review, show a short before/after table of the worst cases. When asked to edit, edit, then check that no number, citation or reference was lost.
-- If running `/deslop` standalone without `writing-for-readers`, also run a jargon pass: replace insider nicknames, undefined acronyms and stiff substitutes with plain words the reader uses. When a bad label comes from code, tables or templates, fix it at the source (see `writing-for-readers/references/editing-pass.md` if installed).
+- Run a contextual jargon pass alongside the tells: cut insider nicknames, undefined acronyms and stiff substitutes that obscure meaning for this reader, while keeping standard domain terms the audience expects. When a bad label comes from code, tables or templates, fix it at the source (see `writing-for-readers/references/editing-pass.md` if installed).
 - Don't trade one habit for another. If every cut clause becomes ", because…", that is the new tell.
 - Don't add typos, slang or forced quirks to seem human. What shows a person wrote it is the particular: the real name, the date, the number, the example, and an opinion stated outright.
 - Don't promise that the text will pass a detector. Detectors misfire on clear, careful writing.
