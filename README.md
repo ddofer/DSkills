@@ -11,7 +11,7 @@ Modular skills for Claude Code, Codex and other agents that read the [Agent Skil
 | `writing-for-readers` | Clear writing for a reader who wasn't there: finding first, plain sentences, contextual de-jargoning and no filler or hedges. Includes an editing-pass guide, paper rules, and form notes for READMEs, reports, reviews, status messages and slides | Once on a finished piece a person will read, or when you ask |
 | `deslop` | Removes AI tells and stiff jargon inflation from prose | When you ask, or `/deslop` |
 | `visual-deslop` | Removes visual and UI AI slop from web UIs, dashboards, HTML pages, slide decks, diagrams and non-data graphics, with Bad/Good/Best craft anchors | When building, reviewing or cleaning up a UI, page, deck or graphic, or `/visual-deslop` |
-| `tufte-data-viz` | Analytical data visualization (`tufte-data-viz`): clear, honest charts, plots, statistical figures and tables with low clutter, direct labels, small multiples and varied colorblind-safe color | When designing, scripting or reviewing charts, plots or tables, or `/tufte-data-viz` |
+| `tufte-data-viz` | Analytical data visualization: clear, honest charts, plots, statistical figures and tables with low clutter, direct labels, small multiples and varied colorblind-safe color | When designing, scripting or reviewing charts, plots or tables, or `/tufte-data-viz` |
 
 ### Thinking and vetting (universal)
 
@@ -39,21 +39,38 @@ Modular skills for Claude Code, Codex and other agents that read the [Agent Skil
 
 An experimental Claude Code Workflow skill mixing Claude and Codex stages lives in [`experimental/hybrid`](experimental/hybrid/SKILL.md) (requires Claude Code's native Workflow tool and its `workflow-authoring` skill).
 
-`results-page` is manual-only (`/results-page`). Heavy skills are calibrated proportionally instead of hard-blocked: strong agents may run `paper-reality-check` during substantive paper reviews, `skim-review` (Quick mode) at the close of major multi-round paper or report revisions, and `idea-audit` before major commitments (all in a fresh subagent inside larger tasks, skipped on routine edits). `skim-review --full` (3 subagents) runs only when asked, and `council` (external Codex session) runs only when asked or pre-authorized (otherwise offered in one line on contested high-stakes calls). In Codex, type `$name`.
+`results-page` is manual-only (`/results-page`). Heavy skills are calibrated, not hard-blocked:
+
+- `paper-reality-check` may run during substantive paper reviews, in a fresh subagent.
+- `skim-review` in Quick mode may run at the close of major multi-round revisions. `--full` (3 subagents) runs only when asked.
+- `idea-audit` may run before major commitments. Routine edits skip it.
+- `council` runs only when asked or pre-authorized. Otherwise it is offered in one line on contested, high-stakes calls.
+
+In Codex, type `$name`.
 
 ## Install
 
-Install individual skills across any Agent Skills host:
+If you already have a clone (for example in shared storage), update and link from it. Skip the `curl` line below, which makes a second copy.
 
 ```bash
-npx skills add ddofer/DSkills --skill writing-for-readers visual-deslop tufte-data-viz
+git pull --ff-only && ./link.sh
 ```
 
-Or clone and link all (or specific packs/skills) into `~/.claude/skills` and `~/.agents/skills`:
+Otherwise, pick one:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/ddofer/DSkills/main/install.sh | bash
-```
+- Install individual skills across any Agent Skills host:
+
+  ```bash
+  npx skills add ddofer/DSkills --skill writing-for-readers visual-deslop tufte-data-viz
+  ```
+
+- Clone to `~/DSkills` and link all skills into `~/.claude/skills` and `~/.agents/skills`:
+
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/ddofer/DSkills/main/install.sh | bash
+  ```
+
+Start a new agent session after installing or updating, so the agent reloads the skill list.
 
 `link.sh` supports selective packs and cleanup (safe to rerun; skips any non-symlink folder and prunes stale symlinks pointing into this repo):
 
@@ -66,7 +83,7 @@ curl -fsSL https://raw.githubusercontent.com/ddofer/DSkills/main/install.sh | ba
 ./link.sh --uninstall                  # remove symlinks managed by this repo
 ```
 
-To copy a single skill manually, copy `skills/<name>/` into your agent's skills directory. `council` needs `codex-workers`; `results-page` pairs well with `writing-for-readers`, `tufte-data-viz` and `visual-deslop`. Start a new agent session after installing.
+To copy a single skill manually, copy `skills/<name>/` into your agent's skills directory. `council` needs `codex-workers`; `results-page` pairs well with `writing-for-readers`, `tufte-data-viz` and `visual-deslop`.
 
 ## Codex skills
 
