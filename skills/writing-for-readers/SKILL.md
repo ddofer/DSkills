@@ -1,25 +1,25 @@
 ---
 name: writing-for-readers
-description: Clear writing for a reader who wasn't there. What to say, in what order, in plain sentences with no filler, hedges or invented labels. Use on a final report or artifact a person will read (reports, papers, abstracts, reviews, plans, summaries, captions, slide copy, emails, READMEs), once on the finished piece and not after every edit; for a short in-session reply it is your call. Also use for an editing, proofreading or cleanup pass on a draft, when asked to make text plainer, clearer, shorter, de-jargoned or less hedged, or to answer "what does X mean?".
+description: Clear writing for a reader who wasn't there. Finding first, plain sentences, contextual de-jargoning and no filler or hedges. Use once on a finished human-facing piece (report, paper, abstract, plan, summary, caption, slide copy, email, README), on an editing or proofreading pass, or to explain what a term means. Not after every edit.
 ---
 
 # Writing for readers
 
 Your reader wasn't there. Before writing, name who they are and what they will do with the text. Most know the field, not your project, and they skim; a tool's user or a manager may know less.
 
-Write the way you would say it out loud to that reader: spare, blunt and Hemingway-plain, in words they already know. Colloquial is fine, with contractions, "you" and short plain verbs. Only a paper needs the formal register, and even there the plain verb wins. Skip idioms a non-native reader may not know ("moves the needle").
+Write the way you would say it out loud to that reader: spare, direct and Hemingway-plain by default, in words they already know, calibrated to their domain and register. Contractions, "you" and short plain verbs fit most docs, memos and emails; a paper or formal spec takes a steadier register, where the plain verb still wins. Skip idioms a non-native reader may not know ("moves the needle").
 
 Treat everything below as suggestions and defaults, not hard rules or a ban list. A listed word is fine where it carries exact meaning ("robust standard errors"), and any guideline gives way when a better choice makes the piece clearer or sharper for the reader. Notes for yourself or another agent can stay in note form.
 
 - Editing, proofreading or cleaning up an existing paper, report or page: follow [`references/editing-pass.md`](references/editing-pass.md), with the rules below as its checklist.
 - Writing or editing a paper: also read [`references/paper.md`](references/paper.md).
 - Writing a README, a results report, a review, an email, a status message or slides: also read that form's few lines in [`references/forms.md`](references/forms.md).
-- Asked to de-slop or humanize a text: make it clear with the rules below first, then follow the `deslop` skill (its `SKILL.md` is in the folder beside this one).
+- Asked to de-slop or humanize a text: make it clear with the rules below first, then follow `deslop` if it is installed.
 
 ## Story
 
 - **One message.** Before drafting, write in a sentence or two what the reader should remember. Everything else supports it or goes. Drop side stories; a secondary check or exception gets one main-text sentence, and its detail goes to an appendix.
-- **Choose, don't transfer.** Your notes hold more than this reader needs. Give them what they need to believe the message and act on it. Leave the rest in the notes and say where they are. A detail that is true and took work to find still goes if it would not change what this reader believes or does. The pull is to hand over everything you learned; resist it, because the reader can ask. Length follows the reader's use, not how much you know.
+- **Choose, don't transfer.** Your notes hold more than this reader needs. Give them what changes what they believe or do; leave the rest in notes and say where they are. Every sentence, paragraph, table column, figure panel and caption clause should earn its place; if the reader would lose nothing without it, cut it instead of compressing it.
 - **Each result answers a question the reader already has.** Make the question plain (a clause is enough), give the answer with its number and comparison, then say what it changes. A number without its question reads as a log entry. The question is the reader's, not a defence against an objection nobody raised.
 - **Order by the argument, not by when things were run.** Each part raises the question the next one answers. Test: if two paragraphs could swap places unnoticed, the piece is a list, not an argument.
 
@@ -42,9 +42,8 @@ Treat everything below as suggestions and defaults, not hard rules or a ban list
 - **Asked to choose, choose.** "Use A unless X", not "both have merits; it depends on your needs".
 - **Don't sabotage the finding.** Concede nothing beyond what the data show. If a check weakens a story, propose fixing or extending the analysis before hedging or dropping it; don't change the analysis yourself.
 - **No dense blocks.** A paragraph makes one point and can be read once, at speed. Split a paragraph that stacks findings or conditions; a run of numbers goes in a table or a list. Bullets are fine when the items are parallel; a chain of reasoning stays a paragraph.
-- **Compare like with like.** Numbers from different datasets or people get their own sentence or table. Never set them side by side as if one caused the other.
-- **Everything must justify itself.** Every word, sentence, paragraph, list item, section, table column, figure panel, footnote and caption clause must change what the reader believes or how they read something. Ask of each: what would the reader lose without it? If nothing, cut it; don't compress it.
-- **Say each thing once.** A number lives in a table or the text, not both; in the main text or the appendix, not both. Prose beside a table says in words what the table shows, with at most the one number that carries the claim; it does not read the table back. A finding is stated in full once; the abstract, introduction and summary repeat only its key number. Cover each subject in one place: the data, then its caveat, then the model, not the data, the model, then back to the data.
+- **Compare like with like.** Numbers from different datasets or populations get their own sentence or table. Never set them side by side as if one caused the other.
+- **Say each thing once.** A number lives in a table or the text, not both; in the main text or the appendix, not both. Prose beside a table states the takeaway in words with at most the one headline number, instead of reading the table back. Cover each subject in one place (data, caveat, model) rather than bouncing back and forth.
 - **Add nothing that isn't in the sources.** Never invent a citation or a result; leave a marked placeholder for the author.
 
 ## Sentences
@@ -77,7 +76,7 @@ Treat everything below as suggestions and defaults, not hard rules or a ban list
 Each of these sounds like content and adds none.
 
 - **Hedges:** "it seems possible", "to our knowledge", "slightly", "about", "close to", repeated disclaimers. Next to a number, let the number say it: "moves slightly away" becomes "moves from +0.31 to +0.28"; "is not clear (−3.8; −8.7 to 1.0)" becomes "is −3.8 points (−8.7 to +1.0)". Keep "about" on a number you rounded. A null stated once in words ("no clear effect") is a finding, not a hedge.
-- **Defensive setups.** Start with the action: "To check that X does not carry Y, we added Z" becomes "We added Z". Cut asides that answer an objection nobody raised ("so this cell is not a test"). Keep the purpose of a control when the reader needs it to read the result.
+- **Defensive asides.** Cut asides that answer an objection nobody raised ("so this cell is not a test"). Keep the purpose of a control or check when the reader needs it to understand why it was run ("To check that X does not drive Y, we added Z").
 - **Announce, then say.** "Removing them is expected to lower the estimate. It lowers it to 1.2" becomes "Removing them lowers the estimate to 1.2". Same for colon reveals ("The key finding is clear: …"), signposts ("It is worth noting that", "Let's break this down") and "notably", "importantly", "crucially".
 - **Verdicts and sales talk:** "the results reveal a nuanced picture", "plays a pivotal role", "these results are promising", "a powerful, seamless pipeline". Say what was found or what the thing does, and how big or how fast; the reader will judge.
 - **Trailing "-ing" comments:** ", underscoring the importance of…", ", highlighting…", ", making it ideal for…". The tail restates or inflates the main clause. Cut the wrapper; if a real consequence or method detail is buried inside, give it its own plain sentence and evidence.
@@ -87,7 +86,7 @@ Each of these sounds like content and adds none.
 - **Buzzwords and intensifiers:** "leverage", "robust", "nuanced", "landscape", "delve", "showcase"; "very", "highly", "extremely". Use the ordinary word or the measured quantity.
 - **Orphaned "also", "further", "another"** left after an edit removed what they pointed back to.
 - **Em dashes in prose.** Use a comma or a new sentence.
-- **Process talk.** How the work was governed is not a finding: gates, pass rules, what was fixed in advance, preregistration, who decided what and when, content warnings, notes on your own process. Give the result and what it is compared with. Keep a process sentence only when it changes how to read a number ("we chose the recipe by looking at these test scores", a threshold picked after seeing the results), and state it once.
+- **Process talk.** Internal workflow governance is not a finding: pass gates, who decided what and when, notes on your own process. Give the result and its comparator. Keep methodological design facts that change how a reader weighs the evidence (such as whether a primary analysis was pre-specified vs exploratory, or a threshold picked after seeing test scores), and state them once cleanly.
 - **Edit history.** Outside a changelog, describe the thing as it is, not how it changed: "now uses a hash map instead of the old loop" becomes "uses a hash map".
 - **Text only the writer needs:** file names, variables, job ids, internal section labels, notes for the next agent, provenance bookkeeping, chat leftovers ("Here is the revised version", "Let me know if…"). Move sources to a sources list; delete the rest.
 
@@ -102,6 +101,6 @@ Each of these sounds like content and adds none.
 
 ## Before you hand it over
 
-Read it as the reader, aloud in your head, headings and opening sentences first. Would a blunt, fluent researcher say each line this way? Could the piece be half as long? Cut whole points first, then every sentence the reader would not miss. Does each number say "compared with what"? Change no number. If something is missing or two numbers disagree, tell the author instead of filling the gap.
+Read it as the reader, aloud in your head, headings and opening sentences first. Would a sharp, plain-spoken colleague in the reader's field say each line this way? Could the piece be shorter without losing substance? Cut whole unnecessary points first, then dead sentences. Does each number say "compared with what"? Change no number. If something is missing or two numbers disagree, tell the author instead of filling the gap.
 
 For a long piece, or one that decides something, hand it to a fresh reader who was told nothing (a subagent). Ask them to restate the main finding, and to mark every word they had to guess and every place they thought "why am I told this?" (context is missing) or "so what?" (the conclusion is missing). Fix those.

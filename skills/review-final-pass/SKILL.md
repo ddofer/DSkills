@@ -1,6 +1,6 @@
 ---
 name: review-final-pass
-description: Final factual, editorial and format pass on a peer review the user writes as reviewer or AC (ICLR review, rebuttal update, questions for authors, AC note). Rechecks claims against the paper, cuts waffle and nitpicks, fits the form, then rereads. Use when asked to draft, revise or finalize such a review. For the user's own paper, use skim-review.
+description: Final factual, editorial and format pass on an academic peer review written as reviewer or Area Chair (review, rebuttal update, author questions, AC note; ICLR 2027 map included). Use when asked to revise or finalize a peer review. For your own paper use skim-review.
 ---
 
 # Review final pass
@@ -17,13 +17,13 @@ Read the latest evidence against the draft's conclusion. The review says what th
 
 After a response or revision, drop the concerns it resolved, say what it settles and what stays open, and keep author assertions apart from supplied evidence.
 
-If the story or significance is still unclear, run `paper-reality-check` on the point that matters, not a full audit. If access to a source was limited, say so briefly. Never claim you checked a source, ran code or verified a result when you didn't; reading a description of an artifact is not inspecting it.
+If the story or significance is still unclear, run `paper-reality-check` (if installed) on the point that matters, not a full audit. If access to a source was limited, say so briefly. Never claim you checked a source, ran code or verified a result when you didn't; reading a description of an artifact is not inspecting it.
 
 ## 3. Cut what doesn't change the assessment
 
 Keep a strength, weakness or question only if it affects the assessment or was asked for. A main concern gives the observation, where it is, and why it matters. Merge repeats. Cut cosmetic complaints, peripheral experiments, generic citation demands and lists of every possible baseline; a requested proofreading list goes apart from the rationale.
 
-Keep the qualifications that change the truth: what was tested, what is unknown, how sure the evidence is. Turn an empty hedge into a precise boundary or a question, and don't harden an uncertain claim to sound decisive. The prose follows `writing-for-readers`: no ritual praise, filler or stacked hedges; finding first, then evidence, then consequence. Keep truthful authorship and AI-use disclosures.
+Keep the qualifications that change the truth: what was tested, what is unknown, how sure the evidence is. Turn an empty hedge into a precise boundary or a question, and don't harden an uncertain claim to sound decisive. The prose follows `writing-for-readers` (if installed): no ritual praise, filler or stacked hedges; finding first, then evidence, then consequence. Keep truthful authorship and AI-use disclosures.
 
 ## 4. Fit the form
 

@@ -29,4 +29,4 @@ If a specialized scientific-figure skill is already active in the session, defer
 **2. System architecture or multi-panel concept diagram**
 - *Bad:* 10 differently colored boxes with diagonal crossing arrows, clipped labels, a side color legend, and mismatched panel styles.
 - *Good:* Neutral boxes ordered left to right with orthogonal labeled arrows and shared panel styling.
-- *Best:* *Nature* / *Stripe Docs* clarity: left-to-right flow across faint dashed trust or subsystem regions (`Public Edge`, `Core Services`, `Storage`), consistent color and shape per entity across panels, one accent tracing the focal path, and solid vs dashed labeled arrows separating synchronous calls from async events.
+- *Best:* *Nature* / clean engineering architecture clarity: left-to-right flow across faint dashed trust or subsystem regions (`Public Edge`, `Core Services`, `Storage`), consistent color and shape per entity across panels, one accent tracing the focal path, and solid vs dashed labeled arrows separating synchronous calls from async events.

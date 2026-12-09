@@ -1,6 +1,6 @@
 ---
 name: academic-rebuttal
-description: Plans and writes academic rebuttals and responses to reviewers in two stages. First it triages the reviews and ranks the experiments worth running; then it drafts the response once results are in. Use when the user shares peer reviews, reviewer scores or a rebuttal deadline, asks whether to rebut or resubmit, or wants a rebuttal or response letter drafted or checked.
+description: Triages academic peer reviews, ranks rebuttal experiments and drafts or checks author responses to reviewers. Use when the user shares peer reviews, reviewer scores or a rebuttal deadline, or asks whether to rebut or resubmit.
 ---
 
 # Academic rebuttal
@@ -20,7 +20,7 @@ Stage 1 needs the abstract, every review with its score and confidence, the venu
 1. **Rebut or resubmit?** Find the score scale and the borderline; if unknown, say the call is provisional. Classify:
    - **Promising**: at least one reviewer above borderline, concerns answerable within the deadline, no fatal flaw. Invest in targeted experiments.
    - **Borderline**: scores near the line, fixable concerns, one decisive experiment could move it. Run only fast, high-value work; log resubmission changes in parallel.
-   - **Low return**: all scores below borderline, no advocate, several reviewers doubt the core premise, or the fix needs a redesign. Say so in calibrated words (never "certain rejection"). Offer a short rebuttal that corrects factual errors, then a resubmission plan ([reference/resubmission.md](reference/resubmission.md)).
+   - **Low return**: all scores below borderline, no advocate, several reviewers doubt the core premise, or the fix needs a redesign. Say so in calibrated words (never "certain rejection"). Offer a short rebuttal that corrects factual errors, then a resubmission plan ([references/resubmission.md](references/resubmission.md)).
 2. **Split** every review into atomic concerns (C1, C2, …), one doubt each.
 3. **Find the underlying concern** behind each: the decision-relevant doubt, the evidence that would settle it, and your confidence in that reading. When two readings are plausible, show both, prefer evidence and wording that hold under both, and ask the author before spending scarce time.
 4. **Label** each concern: severity (fatal, major, moderate, minor), sharedness (all, several, one reviewer, chair), decision impact (high, medium, low; a major concern from one low-confidence outlier can matter less than a moderate one several reviewers share), and how it will be answered (new experiment, new analysis, existing evidence, clarification, correction, claim narrowing, defer).
@@ -45,7 +45,7 @@ Stage 1 needs the abstract, every review with its score and confidence, the venu
    - order by decision weight: fatal and shared major concerns first, minor comments grouped at the end;
    - merge shared concerns instead of repeating one answer per reviewer, unless the venue needs one reply per reviewer; then answer what is left reviewer by reviewer;
    - write each response as **direct answer → evidence → revision**, with the answer in the first sentence and the exact paper change last.
-   Patterns for common cases (misunderstanding, valid limitation, novelty, unfair comparison, statistics, score-text mismatch, chair notes): [reference/response-patterns.md](reference/response-patterns.md).
+   Patterns for common cases (misunderstanding, valid limitation, novelty, unfair comparison, statistics, score-text mismatch, chair notes): [references/response-patterns.md](references/response-patterns.md).
 4. **Fit the limit.** Cut in this order: repeated thanks, repeated quotes, background, adjectives, duplicate answers, low-impact minor comments, detail not needed to read the evidence. Never cut direct answers, key numbers, controls, uncertainty, claim narrowing, unresolved limitations or promised changes. Report the final word or character count.
 
 Done when every concern has a status, every claim in the draft points to a supplied result or manuscript location, and the paper revision list is concrete.

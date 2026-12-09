@@ -26,18 +26,15 @@ The reader decides something from this page: whether to believe the result and w
 - Leave out the order things were done in, dead ends (unless knowing one saves the reader the same trip), checks that changed nothing, and file paths. Sources go in a list at the end.
 - A section of a report is short: its claim, the evidence, what it means.
 
-## Review of a paper, proposal, plan or pull request
+## Review of a proposal, design doc, plan or pull request
 
-An editor or area chair decides from it, and the author acts on it.
+For an academic peer review (as reviewer or Area Chair), use `review-final-pass` if installed. For a proposal, RFC, plan or pull request, the author and team act on it:
 
-- Open with what the work claims, in your own words, each claim tied to where the work states it. Then your verdict and the one or two reasons that decide it.
-- Then the major concerns, most serious first, and few: a long unranked list buries the one that decides. Each says what is wrong, where (section, figure, line), why it matters for the claim, and what would settle it. "Not novel" names the earlier work and the overlap.
-- Before calling anything missing, search the text, figures, tables, appendix and supplement. Check every citation and every number you quote.
-- Ask for an experiment only when a stated claim depends on it, and name the claim. Mark the rest optional. Say what you could not assess.
-- Then minor points as a short list that does not affect the verdict.
-- Judge the claims against the evidence shown. Don't ask for a different paper. A limit of scope the authors state is not a fault; a flaw that undoes the central claim is one, stated or not. A score follows from the text: every low score has a stated major fault.
-- Praise only what is specifically good. A bold label on each of several parallel points helps the reader here.
-- Check the venue's rule on LLM use before drafting. Many require that the assessment is the reviewer's own and that LLM help is disclosed; then the agent edits a person's assessment and does not write one.
+- Open with what the work proposes or changes in your own words, then your call and the one or two reasons that decide it.
+- Rank major concerns most serious first, and keep the list short: a long flat list buries the blocker. Each concern states what is wrong, where (file, line, section or figure), why it matters, and what would resolve it.
+- Check the code, text, tables or tests before calling something missing, and verify every number or symbol you quote.
+- Separate blockers (breaks correctness, safety or the central goal) from optional improvements and minor nits.
+- Praise only what is specifically good. Judge the work against its stated goal rather than asking for a different project.
 
 ## Status note, email, handoff, pull-request text, reply at the end of a task
 

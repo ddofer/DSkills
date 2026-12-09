@@ -1,12 +1,12 @@
 ---
 name: hybrid
-description: Runs a Claude Code Workflow in which some stages are Codex agents and the rest are Claude agents. Claude decomposes the task, assigns each stage to the model that fits, and integrates. Use only when the user names /hybrid or asks for a mixed Claude and Codex workflow.
+description: Experimental Claude Code Workflow skill mixing Codex and Claude stages (requires Claude Code's Workflow tool and an external workflow-authoring skill). Use only when the user names /hybrid or asks for a mixed Claude and Codex workflow.
 argument-hint: "<task to orchestrate>"
 ---
 
-The user naming `/hybrid` is their opt-in to the Workflow tool for this task; if you chose this skill yourself, ask first. It does not turn ultracode on globally. Use the native Workflow tool; do not build another orchestrator, and do not fall back to a different framework if Workflow is unavailable: say so and offer `/codex-workers` instead.
+Experimental: requires Claude Code's native Workflow tool and its `workflow-authoring` skill (not bundled in DSkills). The user naming `/hybrid` is their opt-in to the Workflow tool for this task; if you chose this skill yourself, ask first. Use the native Workflow tool; do not build another orchestrator, and if Workflow or `workflow-authoring` is unavailable, say so and offer `codex-workers` instead.
 
-Task: $ARGUMENTS
+Work on the orchestration task named by the user.
 
 ## Steps
 
@@ -18,7 +18,7 @@ Task: $ARGUMENTS
    Prefer the stronger model when unsure. Leave model and effort unset unless you have a reason.
 3. **Write the script.** Load the `workflow-authoring` skill for the API. Default to `pipeline()`; use a barrier only when a stage needs all prior results. Codex stages run as
    `agent(prompt, { agentType: 'codex:codex-rescue' })`, which forwards to the official plugin runtime. Put `--wait` in that prompt: without it the rescue agent may start a long task in the background and return before Codex finishes. Check that the stage returned Codex's answer before a later stage uses it. Say "read-only" in that prompt unless the stage must edit; the rescue agent defaults to write access. Do not pass `schema` to a Codex stage; parse the text in a later Claude stage if structure is needed. Parallel stages that edit need `isolation: 'worktree'` or disjoint files, and one Claude stage merges.
-   The call recipe and prompt contract for Codex are in [~/.claude/skills/codex-workers/references/codex-calls.md](../codex-workers/references/codex-calls.md).
+   The call recipe and prompt contract for Codex are in [../../skills/codex-workers/references/codex-calls.md](../../skills/codex-workers/references/codex-calls.md).
 4. **Run and read.** Read the journal if a result is empty before diagnosing. Resume with `resumeFromRunId` after an edit instead of rerunning everything.
 5. **Integrate and verify.** One owner for the integrated change. Targeted tests sized to the risk; no full-suite reruns by habit.
 6. **Report** what each stage found, which model did it, and what is unverified.

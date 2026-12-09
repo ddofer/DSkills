@@ -26,14 +26,14 @@ Common machine-generated interface patterns, suggested fixes, and when to keep t
 **1. Status indicator (ops or clinical tool)**
 - *Bad:* Pulsing green dot and hardcoded `OPTIMAL / LIVE` pill in the header.
 - *Good:* Remove fake telemetry; show a badge only on errors.
-- *Best:* Quiet, non-animated environment bar (`PROD · us-east-1 · synced 14s ago`, inspired by *Linear*/*Stripe* ops headers) that switches to high-contrast warning state with elapsed downtime and a retry button only when sync drops.
+- *Best:* Quiet, non-animated environment bar (`PROD · us-east-1 · synced 14s ago`, instrument-panel restraint) that switches to high-contrast warning state with elapsed downtime and a retry button only when sync drops.
 
 **2. Dense data table**
 - *Bad:* Rounded cards in a grid, or a heavy boxed table with left-aligned ragged decimals, repeated `USD` in every cell and rainbow pills.
 - *Good:* Hairline row dividers, `(USD)` once in the header, consistent decimals, muted normal status.
-- *Best:* High-density clarity (*Stripe Dashboard* / *McMaster-Carr*): right-aligned `tabular-nums`, sortable headers with units, heavier rule above totals, muted resting row actions, and inline detail expansion that keeps scroll and focus.
+- *Best:* High-density clarity (*McMaster-Carr* / *Swiss rail timetable* discipline): right-aligned `tabular-nums`, sortable headers with units, heavier rule above totals, muted resting row actions, and inline detail expansion that keeps scroll and focus.
 
 **3. Empty state and forms**
 - *Bad:* Marketing tagline, disabled `[Select pipeline]` with no picker, three generic feature cards, and a modal to rename one field beside an instant trash icon.
 - *Good:* `"No pipelines yet."` + `[Create pipeline]`; inline rename with Save/Cancel; confirmation modal on delete.
-- *Best:* *GOV.UK* / *Linear* clarity: one plain sentence on what lives here, primary `[Create pipeline]` + secondary `[Load sample]` or CLI snippet; low-risk edits inline (explicit Save for production config), reversible delete with an undo banner, and typed confirmation only when deletion breaks live dependencies (listed plainly).
+- *Best:* *GOV.UK*-plain clarity: one plain sentence on what lives here, primary `[Create pipeline]` + secondary `[Load sample]` or CLI snippet; low-risk edits inline (explicit Save for production config), reversible delete with an undo banner, and typed confirmation only when deletion breaks live dependencies (listed plainly).

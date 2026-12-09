@@ -1,14 +1,14 @@
 ---
 name: deslop
-description: Removes AI tells from prose (run writing-for-readers first on rough drafts). Use when asked to deslop or humanize text, or on /deslop <file or text>. For UIs, HTML pages, slides or graphics use visual-deslop.
+description: Removes AI tells and stiff jargon inflation from prose (use writing-for-readers first on rough drafts). Use when asked to deslop or humanize text. For UIs, HTML pages, slides or graphics use visual-deslop.
 argument-hint: "<file or text>"
 ---
 
-Target: $ARGUMENTS
+Run on the file or text named by the user (or active in the conversation).
 
-These habits mark text as machine-written. Most of them do not make it harder to read, so make the text clear first with `writing-for-readers`. That pass already removes "not X, but Y", significance bolted onto a fact, chat leftovers, em dashes, stacked hedges, vague nouns, project jargon, overloaded ordinary words, compressed syntax and a new word for the same thing. Never trade clarity for a tell.
+These habits mark text as machine-written. Most of them do not make it harder to read, so make the text clear first with `writing-for-readers` (if installed). That pass already removes "not X, but Y", significance bolted onto a fact, chat leftovers, em dashes, stacked hedges, vague nouns, project jargon, overloaded ordinary words, compressed syntax and a new word for the same thing. Never trade clarity for a tell.
 
-Then read the piece aloud in your head, aiming for spare, concrete prose (Hemingway over corporate polish). The test for each sentence: would a blunt, fluent researcher write it this way? Treat the cues below as suggestions, not a rigid ban list; keep anything that clearly works better as written.
+Then read the piece aloud in your head, aiming for spare, concrete prose (Hemingway over corporate polish) fitted to the reader's domain. The test for each sentence: would a blunt, fluent colleague in this field write it this way? Treat the cues below as suggestions, not a rigid ban list; keep anything that clearly works better as written.
 
 ## Strong tells (usually worth cutting)
 

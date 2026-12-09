@@ -1,13 +1,13 @@
 ---
 name: paper-reality-check
-description: Reads a paper from above before the details - the real claim, why it matters, what a competent person would already try, and the one point that could make or break it. Use when asked for a reality check, smell test or the scientific story of a paper (the user's own or one under review), or for triage before a full review. Not on your own initiative.
+description: High-level assessment of a paper (own or under review) - the real claim, why it matters, obvious baselines and the make-or-break point. Heavy; use only when asked for a reality check, smell test or scientific story of a paper. Not on your own initiative.
 ---
 
 # Paper reality check
 
 Even if every reported result is correct, what have we learned, and why should we care? Credit experiments for what they settle about a question that matters. Page count, effort, machinery and the number of experiments earn nothing on their own. A short result that settles an important question earns attention.
 
-Run this when asked, by name or in words: by the user, an advisor, or the agent that delegated to you, or as a check the user set up for the end of a task. Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only the report from step 5.
+Run this when asked, by name or in words: by the user, a supervising agent, or as a check set up for the end of a task. Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only the report from step 5.
 
 ## 1. Hear the story
 
@@ -50,4 +50,4 @@ Lead with the decisive point, in about 100 to 200 words:
 2. one to three observations that decide its value or credibility, each with its evidence and consequence;
 3. a provisional call and, only if needed, the question most likely to change it.
 
-Plain words: "the test set contains the same people" beats a cloud of terms. No summaries, scoring grids, speculative defect lists, cosmetic complaints or forced pros and cons. Give ratings or a procedural rejection only when asked and backed by the venue's rules. For a parallel read, give a fresh subagent the raw paper and this skill, not your rating or suspicion, and reconcile on evidence, not by counting votes. To turn the result into a written review, use `review-final-pass`.
+Plain words: "the test set contains the same people" beats a cloud of terms. No summaries, scoring grids, speculative defect lists, cosmetic complaints or forced pros and cons. Give ratings or a procedural rejection only when asked and backed by the venue's rules. For a parallel read, give a fresh subagent the raw paper and this skill, not your rating or suspicion, and reconcile on evidence, not by counting votes. To turn the result into a written review, use `review-final-pass` (if installed).

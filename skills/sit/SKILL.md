@@ -1,10 +1,10 @@
 ---
 name: sit
-description: Systematic Inventive Thinking for new ideas and stuck problems. Changes the structure of what exists first, then asks what the change is good for. Use when the user asks to brainstorm or invent, or is stuck on a trade-off. Also /sit <goal, problem or trade-off>.
+description: Systematic Inventive Thinking for new ideas and stuck trade-offs. Changes existing structure first, then checks what the change enables. Use when asked to brainstorm, invent or get past a trade-off.
 argument-hint: "<what to invent, or the obstacle or trade-off to get past>"
 ---
 
-Task: $ARGUMENTS (or the problem in the conversation)
+Work on the goal, problem or trade-off named by the user (or active in the conversation).
 
 ## Steps
 
@@ -23,4 +23,4 @@ Task: $ARGUMENTS (or the problem in the conversation)
 
 ## Subagents
 
-Use them for a hard problem with separable parts, or when you want solution families that do not come from one line of thought: give two or three fresh agents the same step 1 and different operators, or different parts of the system, blind to each other. Agreement between them is not evidence. A small question stays in one agent. Offer `/idea-audit` when an idea is worth checking before anyone commits to it.
+Use them for a hard problem with separable parts, or when you want solution families that do not come from one line of thought: give two or three fresh agents the same step 1 and different operators, or different parts of the system, blind to each other. Agreement between them is not evidence. A small question stays in one agent. Offer `idea-audit` (if installed) when an idea is worth checking before anyone commits to it.

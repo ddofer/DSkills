@@ -1,12 +1,12 @@
 ---
 name: visual-deslop
-description: Removes visual and UI AI slop from web UIs, dashboards, HTML pages, UI tables, slide decks, diagrams and non-data graphics. Replaces boxed card grids, fake status badges and developer-facing copy with clear layout and plain labels. Use when building, redesigning, reviewing or cleaning up a UI, page, UI PR, deck or diagram, or on /visual-deslop <target>. Pair with tufte-data-viz for embedded quantitative charts.
+description: Removes visual and UI AI slop from web UIs, dashboards, HTML pages, UI tables, slide decks, diagrams and non-data graphics. Use when building, redesigning, reviewing or cleaning up an interface, page, deck or diagram. Pair with tufte-data-viz for quantitative charts.
 argument-hint: "<file, component, page, deck or graphic>"
 ---
 
 # Visual deslop
 
-Target: $ARGUMENTS
+Apply to the component, page, deck or graphic named by the user (or active in the conversation).
 
 Less is more. Every visual element should help the user read the screen, see real state or take the next step. If a border, badge, gradient or animation does none of those, cut it.
 
@@ -21,11 +21,11 @@ Load only the reference(s) matching your medium:
 
 ## Bad, good and best
 
-Cutting slop gets you to **Good**. **Best** aims for gold-standard craft fitted to the field: think *GOV.UK* for plain copy and accessibility, *Linear* or *Stripe Docs* for quiet hierarchy, *McMaster-Carr* or *Swiss rail timetables* for high-density speed, *Assertion-Evidence* talks for slides, and *Nature* or *Financial Times* for diagrams.
+Cutting slop gets you to **Good**. **Best** aims for gold-standard craft fitted to the field: think *GOV.UK* for plain copy and accessibility, *McMaster-Carr* or *Swiss rail timetables* for high-density speed, *instrument panels* for quiet status clarity, *Assertion-Evidence* talks for slides, and *Nature* or *Financial Times* for diagrams.
 
 | Axis | Bad (slop) | Good (clean) | Best (gold-standard craft) |
 |---|---|---|---|
-| **Hierarchy** | Equal-weight card grid; headline barely larger than body | Clear main area; spacing separates groups before borders | Main content dominates (*Linear*/*Stripe* restraint, or *McMaster-Carr* aligned density when experts scan fast) |
+| **Hierarchy** | Equal-weight card grid; headline barely larger than body | Clear main area; spacing separates groups before borders | Main content dominates (quiet restraint, or *McMaster-Carr* / timetable aligned density when experts scan fast) |
 | **Decoration** | Nested borders, tiny all-caps section tags, pulsing static dots, filler icons | Extra borders, badges and icons cut; flat surfaces | Lines, color and motion carry meaning only: state changes, grouping or reading path |
 | **Copy** | Developer jargon or stack notes, startup hype, help text repeating a label | Plain labels; internal plumbing cut | *GOV.UK*-plain user language; caveats appear only where they answer a real worry |
 | **Edge cases** | Ideal demo data only (short names, no empty or error state) | Handles empty, long-label and error states | Holds under 0 items, high volume, long names and readable contrast |

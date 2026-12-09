@@ -1,6 +1,6 @@
 # Calling Codex from Claude Code
 
-Shared by `/codex-workers`, `/hybrid` and `/council`. Checked against Codex plugin 1.0.6 and Codex CLI 0.165 (2026-10-28); `task`, `--resume-last` and follow-ups rechecked on CLI 0.172.0 (2026-12-01). If a flag below is rejected, run `node "$CODEX" --help` and `codex exec --help` once and update this file.
+Shared by `codex-workers`, `council` and `experimental/hybrid`. Checked against Codex plugin 1.0.6 and Codex CLI 0.165 (2026-10-28); `task`, `--resume-last` and follow-ups rechecked on CLI 0.172.0 (2026-12-01). If a flag below is rejected, run `node "$CODEX" --help` and `codex exec --help` once to check current flags (do not edit the installed skill in place, which dirties the repo).
 
 ## The runtime
 
@@ -9,19 +9,29 @@ The official plugin ships a job runner, `codex-companion.mjs`. It starts Codex t
 Resolve its path once per session (`${CLAUDE_PLUGIN_ROOT}` is only set inside the plugin's own commands):
 
 ```bash
-CODEX=$(ls -d ~/.claude/plugins/cache/openai-codex/codex/*/scripts/codex-companion.mjs | sort -V | tail -1)
+CODEX=$(node -e '
+const fs = require("fs"), path = require("path"), os = require("os");
+const base = path.join(os.homedir(), ".claude/plugins/cache/openai-codex/codex");
+if (!fs.existsSync(base)) process.exit(0);
+const versions = fs.readdirSync(base).filter(v => fs.existsSync(path.join(base, v, "scripts/codex-companion.mjs")))
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+if (versions.length) console.log(path.join(base, versions.at(-1), "scripts/codex-companion.mjs"));
+')
 ```
 
-If the glob is empty, Codex is not installed as a plugin: tell the user to run `/codex:setup` and stop.
+If `CODEX` is empty, Codex is not installed as a plugin: tell the user to run `/codex:setup` and stop.
 
 ## One task
 
 ```bash
-cd <repo root> && node "$CODEX" task --json --prompt-file scratch/codex/<name>.md
+PROMPT=$(mktemp "${TMPDIR:-/tmp}/codex-prompt.XXXXXX")
+# write prompt to "$PROMPT", then:
+cd <repo root> && node "$CODEX" task --json --prompt-file "$PROMPT"
+rm -f "$PROMPT"
 ```
 
 - **Run from the repo root.** Jobs are keyed on the git root of the current directory.
-- **Prompt in a file** under a gitignored `scratch/` (or the session scratchpad); delete it when the worker is done. Never pass the prompt as one quoted argument: the runner re-splits a single argument into flags, so any `--word` inside the prompt becomes an option.
+- **Prompt in a temp file** (`mktemp` in `$TMPDIR`, never inside the user's git repo); delete it when the worker is done. Never pass the prompt as one quoted argument: the runner re-splits a single argument into flags, so any `--word` inside the prompt becomes an option.
 - **`--json`** returns `{status, threadId, rawOutput, touchedFiles}`; `rawOutput` is Codex's final message. Without it you get the rendered message only.
 - **`--write`** gives Codex a workspace-write sandbox. Leave it off for reading, diagnosis, research and review.
 - **`--model` / `--effort`**: leave unset. The user's Codex config is the default and is the stronger choice.
@@ -41,11 +51,11 @@ Launch each task as its own background Bash in the same message. They run concur
 `node "$CODEX" task --resume-last` continues the newest task thread of this repo, so it cannot target one of several workers. `codex exec resume` does not work on a thread the runner started: it fails with `already has an active writer`. If a worker may need its own follow-up, start it without the runner and take `thread_id` from the `thread.started` line of its output (`/codex:status` does not list such a worker):
 
 ```bash
-codex exec --json -s read-only - < scratch/codex/<name>.md
-codex exec resume <thread_id> -c 'sandbox_mode="read-only"' -o scratch/codex/<name>.md "<delta instruction only>"
+codex exec --json -s read-only - < "$PROMPT"
+codex exec resume <thread_id> -c 'sandbox_mode="read-only"' -o "$OUT" - < "$DELTA"
 ```
 
-Send only what changed; the thread already holds the context. Outside a git repo add `--skip-git-repo-check`, or `resume` exits with "Not inside a trusted directory". For a long delta, pass `-` as the prompt and redirect the file to stdin. `resume` has no `-s` flag and defaults to workspace-write, so the `-c` override is what keeps a read-only worker read-only; drop it only for a worker that is meant to edit. `-o` writes the final message to a file; `resume` does not accept `--color`.
+Send only what changed; the thread already holds the context. Keep `$OUT` separate from `$PROMPT` / `$DELTA` so `-o` never overwrites the prompt file, and pipe the delta on stdin (`-`) to avoid shell quoting issues. Outside a git repo add `--skip-git-repo-check`, or `resume` exits with "Not inside a trusted directory". `resume` has no `-s` flag and defaults to workspace-write, so the `-c` override is what keeps a read-only worker read-only; drop it only for a worker that is meant to edit. `-o` writes the final message to a file; `resume` does not accept `--color`.
 
 ## Prompt contract
 

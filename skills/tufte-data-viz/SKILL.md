@@ -1,12 +1,12 @@
 ---
 name: tufte-data-viz
-description: Clear, honest quantitative charts, plots, statistical figures and report tables (matplotlib, seaborn, ggplot2, Plotly, Vega-Lite, SVG). Cuts chart clutter while keeping varied, colorblind-safe color, direct labels, honest scales and readable typography. Use when designing, scripting, fixing or reviewing plots, charts or data tables, including charts on slides or web pages, or on /tufte-data-viz. For surrounding UI, slide layout or non-data diagrams use visual-deslop.
+description: Clear, honest quantitative charts, plots, statistical figures and analytical tables (matplotlib, seaborn, ggplot2, Plotly, Vega-Lite, SVG). Cuts clutter while keeping varied, colorblind-safe color and direct labels. Use when designing, scripting, fixing or reviewing charts, plots or data tables. Pair with visual-deslop for surrounding UI or slide layout.
 argument-hint: "<script, data or figure>"
 ---
 
 # Analytical data visualization
 
-Target: $ARGUMENTS
+Apply to the script, data or figure named by the user (or active in the conversation).
 
 Less is more. Let the data carry the figure: strip clutter, keep scales honest, and let readers see the comparison at a glance without hunting through a legend. Aim for gold-standard clarity: *Financial Times* (FT Visual Vocabulary), *The Economist*, *Our World in Data*, *Nature*/*Science* figures, and classic *Tufte* density (small multiples, inline sparklines, direct annotation).
 

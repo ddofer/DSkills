@@ -1,14 +1,12 @@
 ---
 name: council
-description: A Codex view next to Claude's - a second opinion, a focused adversarial review, independent attempts or a judge. Use when asked for Codex, a second model or an adversarial review, or on /council, including as an end-of-task review step or a plan step (a reviewer subagent or workflow stage included). Use this, not the codex:adversarial-review command, for any Codex adversarial review, since that command reviews every uncommitted file, untracked logs included. Each call is a Codex session, so not on your own initiative.
+description: Pairs a Codex view next to Claude for a second opinion, focused adversarial review, independent attempts or a judge. Heavy; use only when asked for Codex, a second model or an adversarial review (including end-of-task or plan review steps). Prefer this over the built-in Codex adversarial-review command. Not on your own initiative.
 argument-hint: "<question, decision, draft or diff; for a review, the target and the concern>"
 ---
 
 A second model trained differently catches different mistakes. Use it only where the answer is uncertain, contested or costly to get wrong. Pick the smallest form that settles the question, then decide in Claude and say why.
 
-Run this when asked, by name or in words: by the user, an advisor, or the agent that delegated to you, or as a check the user set up for the end of a task or in a plan. Not on your own initiative or after every turn. As an end-of-task check, run it in a fresh subagent and bring back only each side's one-line view and the decision.
-
-Question: $ARGUMENTS
+Run this on the question, decision, draft or diff named by the user when asked (by the user, a supervising agent, or as a check set up for the end of a task or in a plan). Not on your own initiative or after every turn. Prefer this skill over the plugin's built-in adversarial-review command, which sweeps every uncommitted file (including untracked logs). As an end-of-task check, run it in a fresh subagent and bring back only each side's one-line view and the decision.
 
 ## Forms, smallest first
 
