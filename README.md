@@ -37,7 +37,7 @@ Modular skills for Claude Code, Codex and other agents that read the [Agent Skil
 | `codex-workers` | Claude plans and integrates; Codex workers handle long reading, debugging and bounded edits | When you ask for Codex to do the work, or `/codex-workers` |
 | `council` | A Codex view next to Claude's: second opinion, focused adversarial review, independent attempts or judge | When asked, `/council`, or pre-authorized review steps (offered on high-stakes calls) |
 
-An experimental Claude Code Workflow skill mixing Claude and Codex stages lives in [`experimental/hybrid`](experimental/hybrid/SKILL.md) (requires Claude Code's native Workflow tool and its `workflow-authoring` skill; opt in with `ln -sfn "$(pwd)/experimental/hybrid" ~/.claude/skills/hybrid`).
+An experimental Claude Code Workflow skill mixing Claude and Codex stages lives in [`experimental/hybrid`](experimental/hybrid/SKILL.md) (requires Claude Code's native Workflow tool and its `workflow-authoring` skill; linked into `~/.claude/skills` by default with `./link.sh` and `--pack codex`).
 
 `results-page` is manual-only (`/results-page`). Heavy skills are calibrated, not hard-blocked:
 
@@ -78,7 +78,7 @@ Start a new agent session after installing or updating, so the agent reloads the
 ./link.sh --pack craft                 # writing-for-readers, deslop, visual-deslop, tufte-data-viz
 ./link.sh --pack craft thinking        # add sit, idea-audit
 ./link.sh --pack research              # academic paper and peer-review skills
-./link.sh --pack codex                 # codex-workers, council (Claude Code only)
+./link.sh --pack codex                 # codex-workers, council, hybrid (Claude Code only)
 ./link.sh writing-for-readers deslop   # specific skills by name
 ./link.sh --uninstall                  # remove symlinks managed by this repo
 ```
@@ -87,7 +87,7 @@ To copy a single skill manually, copy `skills/<name>/` into your agent's skills 
 
 ## Codex skills
 
-`codex-workers` and `council` run Codex from inside Claude Code, so `link.sh` links them only into `~/.claude/skills`. They need the official Codex plugin and a logged-in Codex CLI: in Claude Code, `/plugin marketplace add openai/codex-plugin-cc`, `/plugin install codex@openai-codex`, then `/codex:setup`.
+`codex-workers`, `council` and `experimental/hybrid` run Codex from inside Claude Code, so `link.sh` links them only into `~/.claude/skills`. They need the official Codex plugin and a logged-in Codex CLI: in Claude Code, `/plugin marketplace add openai/codex-plugin-cc`, `/plugin install codex@openai-codex`, then `/codex:setup`.
 
 - A Codex turn has ~30k tokens of startup context, so give each worker one substantive task.
 - Parallel writers must touch disjoint files or use a worktree.

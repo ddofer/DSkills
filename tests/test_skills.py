@@ -91,6 +91,19 @@ class TestSkillMetadata(unittest.TestCase):
             yaml_txt = (ROOT / 'skills' / name / 'agents/openai.yaml').read_text(encoding='utf-8')
             self.assertIn('allow_implicit_invocation: true', yaml_txt, f'{name}: expected implicit invocation true')
 
+    def test_link_sh_packs_cover_all_skills_and_experimental(self):
+        link_sh = (ROOT / 'link.sh').read_text(encoding='utf-8')
+        pack_members = set()
+        for m in re.finditer(r'selected\+=\(([^)]+)\)', link_sh):
+            for tok in m.group(1).split():
+                if not tok.startswith('"'):
+                    pack_members.add(tok)
+        expected = {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')} | {
+            p.parent.name for p in (ROOT / 'experimental').glob('*/SKILL.md')
+        }
+        self.assertEqual(pack_members, expected)
+        self.assertIn('*/.agents/skills:hybrid', link_sh)
+
 
 class TestProseLint(unittest.TestCase):
     def test_preserves_math_comparisons_and_ampersands_in_markdown(self):
